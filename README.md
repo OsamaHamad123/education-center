@@ -13,6 +13,48 @@ Multi-Branch Education Center Management System — نظام ويب عربي (RT
 > application layer and by PostgreSQL Row Level Security, which the integration suite tests against a real
 > database. 730 unit and integration tests, plus Playwright end-to-end tests on desktop and mobile.
 
+## English overview
+
+**Multi-branch tutoring-centre system on Next.js 16 + PostgreSQL: Arabic RTL, mobile-first, with branch data isolated by Row Level Security.**
+
+### Features
+- Branches, classes and students with the full enrolment lifecycle
+- Teachers, weekly timetables computed from the school bell, and daily attendance (mobile-first)
+- Student fees ledger, teacher payroll and printable money reports per branch
+- Teacher portal (today's sessions) and a parent/student portal with a public lookup page
+- Roles: central admin and per-branch admins, with login lockout and an audited public lookup
+
+### Tech stack
+Next.js 16 (App Router) · React 19 · TypeScript strict · PostgreSQL 16 + Drizzle ORM · Better Auth · Zod ·
+Tailwind CSS + shadcn/ui (RTL) · Vitest + Playwright · pnpm · Docker Compose + Caddy for deployment.
+
+### Architecture
+A modular monolith: each module in `src/modules/<module>/` has `domain/` (pure logic), `application/`
+(use cases + Zod schemas), `infrastructure/` (Drizzle repositories) and `ui/`. Lint rules forbid deep
+imports between modules and framework imports in `domain/`. Branch isolation is enforced twice: in the
+application layer (`TenantContext` + `withTenant`) and in PostgreSQL Row Level Security. The app connects
+with a role that cannot bypass RLS; migrations run with a separate owner role.
+See [ADR 0001](docs/decisions/0001-row-level-tenancy.md).
+
+### Run it
+Node.js 22+, pnpm and Docker:
+```bash
+pnpm install
+cp .env.example .env
+pnpm db:up && pnpm db:migrate && pnpm db:seed
+pnpm dev   # http://localhost:3000
+```
+Quality gate: `pnpm typecheck && pnpm lint && pnpm test`; end-to-end: `pnpm test:e2e`.
+
+### What I built
+I designed and built this system end to end:
+- the data model, migrations and RLS policies, with an integration suite that checks isolation against a real PostgreSQL;
+- every module (enrolment, timetable engine, attendance, fees, payroll, reports, teacher and parent portals);
+- 730 unit and integration tests and Playwright end-to-end tests on desktop and mobile viewports;
+- production deployment with Docker Compose, Caddy (automatic HTTPS) and encrypted daily backups with a restore drill ([`docs/RUNBOOK.md`](docs/RUNBOOK.md)).
+
+Screenshots below use demo data from `pnpm db:seed`.
+
 ## لقطات الشاشة
 
 <table>

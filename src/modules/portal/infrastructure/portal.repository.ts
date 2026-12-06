@@ -6,7 +6,7 @@ import { env } from "@/shared/config/env";
 import { expiryFrom, PORTAL_SESSION } from "../domain/session";
 
 /**
- * The portal's data access (docs/PARENT-PORTAL-PLAN.md, P1–P3).
+ * The portal's data access (docs/internal/PARENT-PORTAL-PLAN.md, P1–P3).
  *
  * Everything here runs OUTSIDE `withTenant`, and that is the design rather than an
  * oversight: a parent has no tenant context — no role, no branch — so every RLS policy
@@ -74,7 +74,7 @@ export async function createSession(parentPhoneHash: string): Promise<string> {
 
 /**
  * Keeps the newest few sessions for one phone and drops the rest
- * (docs/PORTAL-REVIEW-2026-09.md, finding 3).
+ * (docs/internal/PORTAL-REVIEW-2026-09.md, finding 3).
  *
  * The credential is a code printed on a timetable, so it will be typed on more devices
  * than the family owns — a tutor's laptop, the office computer, a phone that was
@@ -110,7 +110,7 @@ export async function destroySession(token: string): Promise<void> {
 }
 
 /**
- * The audit row for a successful sign-in (docs/PORTAL-REVIEW-2026-09.md, finding 5).
+ * The audit row for a successful sign-in (docs/internal/PORTAL-REVIEW-2026-09.md, finding 5).
  *
  * Through a SECURITY DEFINER function for the same reason the lookup's is: writing to
  * `audit_logs` requires a role and a parent has none. See `drizzle/0010`.

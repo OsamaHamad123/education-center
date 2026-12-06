@@ -57,7 +57,7 @@ export function AttendanceSheetView({ sheet, backHref }: { sheet: AttendanceShee
   const dirty = JSON.stringify(marks) !== JSON.stringify(committed);
 
   // One key per register, so two classes drafted on the same office computer do not
-  // overwrite each other (docs/ROADMAP.md, item 1).
+  // overwrite each other (docs/internal/ROADMAP.md, item 1).
   const draftKey = `ec.register.${sheet.classRef.id}.${sheet.sessionDate}.${sheet.periodNumber}`;
   const draft = useStoredDraft<Marks>(draftKey);
   const [draftHandled, setDraftHandled] = useState(false);
@@ -231,7 +231,7 @@ export function AttendanceSheetView({ sheet, backHref }: { sheet: AttendanceShee
           {/*
             The counters used to be `hidden sm:flex`, so on a phone — where the marking
             actually happens — the one number that matters scrolled off the top and the
-            teacher was marking blind (docs/PRODUCT-REVIEW-2026-09.md).
+            teacher was marking blind (docs/internal/PRODUCT-REVIEW-2026-09.md).
           */}
           <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
             <Counters summary={summary} className="justify-center sm:justify-start" />
@@ -277,7 +277,7 @@ function SheetHeader({
       <Button asChild variant="ghost" size="icon" aria-label={ar.common.back}>
         {/*
           The register knows it has unsaved marks and used to let you walk away from
-          them without a word (docs/UX-AUDIT-2026-09.md, finding 5). Fifteen taps is a
+          them without a word (docs/internal/UX-AUDIT-2026-09.md, finding 5). Fifteen taps is a
           lot to lose to one mis-aimed thumb on a phone.
         */}
         <Link

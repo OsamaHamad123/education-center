@@ -322,7 +322,7 @@ export type OpenRegister = {
 
 /**
  * Today's periods that nobody has marked yet
- * (docs/PRODUCT-REVIEW-2026-09.md, finding 3).
+ * (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 3).
  *
  * The dashboard already counted these — "متبقية 1" — and a count is not something anyone
  * can act on. This returns the rows themselves so the screen can say which class, which
@@ -505,7 +505,7 @@ export type BranchMoneyRow = {
 
 /**
  * One row per branch for a month: what was billed and collected from families, and what
- * is owed to and paid out to teachers (docs/ROADMAP.md, item 2).
+ * is owed to and paid out to teachers (docs/internal/ROADMAP.md, item 2).
  *
  * Summed in SQL, and OUTSTANDING is summed per invoice rather than from the totals — a
  * family that paid in advance must not quietly cover another family's arrears in the
@@ -584,7 +584,7 @@ export async function moneyByBranch(_ctx: TenantContext, tx: Tx, period: string)
 
 /**
  * The phone hashes, among these students', that have stopped messages
- * (`drizzle/0018`; docs/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
+ * (`drizzle/0018`; docs/internal/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
  *
  * The hash is computed in SQL from the same salt the portal uses, so the phone itself
  * never travels and one family is one answer however many children they have.

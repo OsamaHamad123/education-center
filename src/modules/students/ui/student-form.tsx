@@ -67,7 +67,7 @@ export function StudentForm({ classes, student }: { classes: ClassOption[]; stud
     setError(null);
 
     // Checked here before the round trip, with the SAME schema the server runs
-    // (docs/UX-AUDIT-2026-09.md, finding 6). The server still validates; this only
+    // (docs/internal/UX-AUDIT-2026-09.md, finding 6). The server still validates; this only
     // spares the person at the desk a wait to be told about a typo.
     const parsed = validate(
       student ? updateStudentSchema : createStudentSchema,
@@ -169,7 +169,7 @@ export function StudentForm({ classes, student }: { classes: ClassOption[]; stud
           />
           {/*
             For most parents it is the same number, and it was eleven digits typed twice
-            (docs/PRODUCT-REVIEW-2026-09.md). A button rather than a checkbox: a checkbox
+            (docs/internal/PRODUCT-REVIEW-2026-09.md). A button rather than a checkbox: a checkbox
             implies a state to keep in step with the other field afterwards, and this is
             a one-off copy.
           */}
@@ -274,7 +274,7 @@ function Field(props: {
       <Label htmlFor={props.name}>{props.label}</Label>
       {props.type === "date" ? (
         // dd/MM/yyyy, because the native input renders in the BROWSER's locale and this
-        // product is read in one order only (docs/PRODUCT-REVIEW-2026-09.md, finding 1).
+        // product is read in one order only (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 1).
         <DateField
           id={props.name}
           name={props.name}
@@ -292,7 +292,7 @@ function Field(props: {
           disabled={props.disabled}
           dir={props.dir}
           // A field whose schema is digits should open the number pad. Four phone
-          // numbers per student, all day (docs/PRODUCT-REVIEW-2026-09.md, finding 5).
+          // numbers per student, all day (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 5).
           inputMode={props.inputMode}
           placeholder={props.placeholder}
           className={props.dir === "ltr" ? "text-start" : undefined}

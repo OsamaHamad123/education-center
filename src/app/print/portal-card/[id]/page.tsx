@@ -7,7 +7,7 @@ import { ar } from "@/shared/i18n/ar";
 export const metadata: Metadata = { title: ar.settings.portalCard };
 
 /**
- * The card the office hands to parents (docs/PARENT-PORTAL-PLAN.md, P7).
+ * The card the office hands to parents (docs/internal/PARENT-PORTAL-PLAN.md, P7).
  *
  * A branch that is not in the rollout 404s rather than printing: a card is a promise
  * that the URL works, and the whole point of a staged rollout is not to make it early.

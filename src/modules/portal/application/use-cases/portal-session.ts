@@ -40,7 +40,7 @@ const credentialsSchema = z.object({
 const COOKIE_PATH = "/portal";
 
 /**
- * Signing a parent in (docs/PARENT-PORTAL-PLAN.md, P1).
+ * Signing a parent in (docs/internal/PARENT-PORTAL-PLAN.md, P1).
  *
  * The credential is the one they already have — a student code and the last four digits
  * of their phone — rather than a one-time code, because an OTP needs a messaging

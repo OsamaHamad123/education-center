@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * The centre's money across branches (docs/ROADMAP.md, item 2).
+ * The centre's money across branches (docs/internal/ROADMAP.md, item 2).
  *
  * `/fees` and `/payroll/runs` both refuse "كافة الفروع", correctly — a till belongs to
  * one desk. This screen exists because the consequence was that the OWNER's own question

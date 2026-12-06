@@ -61,7 +61,7 @@ export function BranchFormDialog({
     setError(null);
 
     // Checked here before the round trip, with the SAME schema the server runs
-    // (docs/UX-AUDIT-2026-09.md, finding 6). The server still validates; this only
+    // (docs/internal/UX-AUDIT-2026-09.md, finding 6). The server still validates; this only
     // spares the person at the desk a wait to be told about a typo.
     const parsed = validate(
       branch ? updateBranchSchema : createBranchSchema,

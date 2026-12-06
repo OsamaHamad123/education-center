@@ -13,7 +13,7 @@ import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
 /**
- * A calendar day, written and read as `dd/MM/yyyy` (docs/PRODUCT-REVIEW-2026-09.md,
+ * A calendar day, written and read as `dd/MM/yyyy` (docs/internal/PRODUCT-REVIEW-2026-09.md,
  * finding 1).
  *
  * `<input type="date">` renders in the BROWSER's locale, not the page's. On the machines

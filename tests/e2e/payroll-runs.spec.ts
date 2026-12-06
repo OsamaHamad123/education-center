@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * Paying the teachers (`drizzle/0016`; docs/PRODUCT-REVIEW-2026-09.md, finding 2).
+ * Paying the teachers (`drizzle/0016`; docs/internal/PRODUCT-REVIEW-2026-09.md, finding 2).
  *
  * One test matters more than the others: settling a month must actually FREEZE that
  * month's registers for that teacher. Everything else here is a screen; that is a rule,

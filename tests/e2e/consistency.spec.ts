@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Audit phase E — consistency (docs/AUDIT-2026-09.md, findings 8 and 10).
+ * Audit phase E — consistency (docs/internal/AUDIT-2026-09.md, findings 8 and 10).
  *
  * Nothing here was exploitable on its own. Each is a place where one part of the
  * product did not do what the rest of it does, and the tests are written to hold both

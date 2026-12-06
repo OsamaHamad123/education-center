@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * UX audit phase D — forms (docs/UX-AUDIT-2026-09.md, findings 5 and 6).
+ * UX audit phase D — forms (docs/internal/UX-AUDIT-2026-09.md, findings 5 and 6).
  *
  * The validation tests assert that the answer arrives WITHOUT a request, because that is
  * the whole change: the schemas were always there and only ever ran on the server, so

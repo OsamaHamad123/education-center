@@ -12,7 +12,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 
 export const metadata: Metadata = { title: ar.fees.title };
 
-/** Who has paid and who has not, for one month (docs/MESSAGING-AND-FEES-PLAN.md, P5c). */
+/** Who has paid and who has not, for one month (docs/internal/MESSAGING-AND-FEES-PLAN.md, P5c). */
 export default async function FeesPage({
   searchParams,
 }: {

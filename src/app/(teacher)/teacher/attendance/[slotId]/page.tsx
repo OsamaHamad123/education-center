@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: ar.attendance.sheetTitle };
  * Addressed by the TIMETABLE SLOT, not the session: sessions are created lazily on the
  * first save, so an unmarked period has no id to link to. PROJECT_PLAN section 11
  * writes this route as `/teacher/attendance/[sessionId]`; see the deviation recorded
- * in docs/PROGRESS.md.
+ * in docs/internal/PROGRESS.md.
  *
  * The date is not in the URL either — a teacher marks today, and only today.
  */

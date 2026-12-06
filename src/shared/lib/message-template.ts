@@ -6,7 +6,7 @@
  * `reports` renders one into a `wa.me` link.
  *
  * Nothing here sends anything. The rendered text goes into a click-to-chat link and
- * a person presses send — see docs/MESSAGING-AND-FEES-PLAN.md for why that stays true
+ * a person presses send — see docs/internal/MESSAGING-AND-FEES-PLAN.md for why that stays true
  * until somebody owns the replies.
  */
 

@@ -16,7 +16,7 @@ export const CAIRO_TZ = "Africa/Cairo";
  * The split is a measured one: this module imports `date-fns` for the functions that
  * decide what "now" is in Cairo, and any client component importing it — even only to
  * reorder three fields of a date it already has — put the whole library in the browser's
- * bundle, including on the PUBLIC lookup (docs/ROADMAP.md).
+ * bundle, including on the PUBLIC lookup (docs/internal/ROADMAP.md).
  */
 export {
   DEFAULT_WORKING_DAYS,
@@ -54,7 +54,7 @@ export function parseIsoDate(date: IsoDate): Date {
 }
 
 /**
- * Whether a string is a real calendar day, without throwing (docs/AUDIT-2026-09.md,
+ * Whether a string is a real calendar day, without throwing (docs/internal/AUDIT-2026-09.md,
  * finding 1).
  *
  * The shape is not enough: `2026-02-31` and `2026-13-01` both match the obvious regex

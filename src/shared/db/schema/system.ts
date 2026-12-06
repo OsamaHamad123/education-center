@@ -141,7 +141,7 @@ export const loginAttempts = pgTable(
 );
 
 /**
- * A parent's portal session (docs/PARENT-PORTAL-PLAN.md, P1 and P6).
+ * A parent's portal session (docs/internal/PARENT-PORTAL-PLAN.md, P1 and P6).
  *
  * RLS, despite there being no tenant — see `drizzle/0010`. The policy admits only
  * statements with NO `app.user_role`, which is the portal and nothing else: every staff

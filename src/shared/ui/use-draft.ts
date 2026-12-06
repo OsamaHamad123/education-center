@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 /**
  * A draft kept in the browser, for work that must survive a bad connection
- * (docs/ROADMAP.md, item 1).
+ * (docs/internal/ROADMAP.md, item 1).
  *
  * The register is the product's most-used screen and it is used on the worst network it
  * will ever meet — a branch's wifi, on a phone, in a corridor. A failed save already

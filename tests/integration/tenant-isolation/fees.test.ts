@@ -14,7 +14,7 @@ import * as schema from "@/shared/db/schema";
 import { todayInCairo } from "@/shared/lib/time";
 
 /**
- * The fee ledger (docs/MESSAGING-AND-FEES-PLAN.md, P5).
+ * The fee ledger (docs/internal/MESSAGING-AND-FEES-PLAN.md, P5).
  *
  * This is the first table in the product that holds money coming in, so the tests are
  * the ones an auditor would ask for rather than the ones a feature list would:

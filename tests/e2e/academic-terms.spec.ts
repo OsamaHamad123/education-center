@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * The academic calendar (§16 question 7; docs/ROADMAP.md, item 4).
+ * The academic calendar (§16 question 7; docs/internal/ROADMAP.md, item 4).
  *
  * A term is a NAMED DATE RANGE and nothing else, so the tests that matter are the ones
  * that prove it stayed that small: picking one writes plain dates into the URL, the

@@ -4,7 +4,7 @@ import { err, ok, type AppError, type Result } from "./result";
 
 /**
  * Running a schema and getting back the same failure the server would send
- * (docs/UX-AUDIT-2026-09.md, finding 6).
+ * (docs/internal/UX-AUDIT-2026-09.md, finding 6).
  *
  * CLAUDE.md names Zod as validation "shared between client and server", and until now it
  * was shared with nothing: every schema ran on the server only, so a four-character name

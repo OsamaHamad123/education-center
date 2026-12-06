@@ -10,7 +10,7 @@ export default async function PrintLayout({ children }: { children: React.ReactN
   const user = await getSessionUser();
   if (!user) redirect("/login");
   // The dashboard and teacher shells both stop here; this one did not, so a temporary
-  // password still opened every print sheet (docs/AUDIT-2026-09.md, finding 8).
+  // password still opened every print sheet (docs/internal/AUDIT-2026-09.md, finding 8).
   if (user.mustChangePassword) redirect("/change-password");
 
   // No blanket teacher redirect, deliberately. A teacher prints their own week from

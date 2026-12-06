@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * The portal's rollout (docs/PARENT-PORTAL-PLAN.md, P7).
+ * The portal's rollout (docs/internal/PARENT-PORTAL-PLAN.md, P7).
  *
  * The seed is a centre in the MIDDLE of a rollout: the master switch is on, Nasr City is
  * open, and the other two branches are not. So the interesting tests are not that the

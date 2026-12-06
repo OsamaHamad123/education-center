@@ -9,7 +9,7 @@ import { useNavPending } from "@/shared/ui/use-nav-pending";
 import type { MoneyReport } from "../application/queries/get-money";
 
 /**
- * The centre's money for a month, branch by branch (docs/ROADMAP.md, item 2).
+ * The centre's money for a month, branch by branch (docs/internal/ROADMAP.md, item 2).
  *
  * Read-only on purpose: money is collected and paid out at one desk, in one branch, and
  * this screen exists so the owner does not have to switch branch three times and add it

@@ -5,7 +5,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 
 /**
- * "شهر ٨: مدفوع", on the teacher's own screen (docs/PRODUCT-REVIEW-2026-09.md, finding 2).
+ * "شهر ٨: مدفوع", on the teacher's own screen (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 2).
  *
  * The half of the payroll record a teacher cares about. Before this they could see what
  * they had earned and had to ASK whether it had been paid — which is a conversation the

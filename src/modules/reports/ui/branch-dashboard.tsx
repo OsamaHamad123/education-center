@@ -10,7 +10,7 @@ import type { BranchDashboard } from "../application/queries/get-reports";
  *
  * It used to be four numbers, and the only one worth acting on — the gap between the
  * periods planned and the registers taken — was a figure in a box
- * (docs/PRODUCT-REVIEW-2026-09.md, finding 3). The work comes first now: which period,
+ * (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 3). The work comes first now: which period,
  * which class, which teacher, and a link straight into the register. The numbers stayed;
  * they moved below it and got smaller.
  *

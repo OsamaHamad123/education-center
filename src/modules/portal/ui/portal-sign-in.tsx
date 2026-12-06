@@ -12,7 +12,7 @@ import { useAction } from "@/shared/ui/use-action";
 import { signInToPortal } from "../application/use-cases/portal-session";
 
 /**
- * The portal's front door (docs/PARENT-PORTAL-PLAN.md, P1).
+ * The portal's front door (docs/internal/PARENT-PORTAL-PLAN.md, P1).
  *
  * The same two fields as the anonymous lookup, because it is the same credential — what
  * this adds is that it is typed once a month rather than once a visit.

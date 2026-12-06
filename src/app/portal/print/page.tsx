@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 /**
- * A parent's printable record (docs/PARENT-PORTAL-PLAN.md, P3).
+ * A parent's printable record (docs/internal/PARENT-PORTAL-PLAN.md, P3).
  *
  * The A4 sheet is the same one the office prints, because a parent asked for "a paper
  * showing his attendance" is asking for a document the centre would recognise.

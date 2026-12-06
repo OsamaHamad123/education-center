@@ -40,7 +40,7 @@ export function ClassMatrix({ report }: { report: ClassMatrixReport }) {
             ))}
             {/*
               A total, so the eye does not have to count pink cells
-              (docs/PRODUCT-REVIEW-2026-09.md). It is what turns this picture into a
+              (docs/internal/PRODUCT-REVIEW-2026-09.md). It is what turns this picture into a
               decision about who to ring. It spans both header rows.
             */}
             <th

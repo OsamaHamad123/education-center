@@ -10,7 +10,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 export const metadata: Metadata = { title: ar.money.title };
 
 /**
- * The centre's money for a month, across branches (docs/ROADMAP.md, item 2).
+ * The centre's money for a month, across branches (docs/internal/ROADMAP.md, item 2).
  *
  * Read-only and cross-branch: `/fees` and `/payroll/runs` both refuse "كافة الفروع",
  * correctly, and this is the screen that answers the owner's own question instead.

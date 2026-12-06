@@ -9,7 +9,7 @@ import { setStoppedForStudent } from "../../infrastructure/reports.repository";
 
 /**
  * "This family has asked us to stop" — recorded from the office side
- * (`drizzle/0018`; docs/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
+ * (`drizzle/0018`; docs/internal/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
  *
  * The parent can do it themselves in the portal; this is for the far commoner case of
  * their ringing and saying so. Both write the same row, and both screens that message

@@ -445,7 +445,7 @@ describe("a transferred student's attendance", () => {
 
 describe("printing a sheet older than the log's cap", () => {
   /**
-   * docs/AUDIT-2026-09.md, finding 14. The print page used to find its session by
+   * docs/internal/AUDIT-2026-09.md, finding 14. The print page used to find its session by
    * scanning `getSessionLog` over a century, which returns the 300 most recent rows.
    * A branch runs a few hundred sessions a week, so the button stopped working within
    * days — and answered 404, the same reply a session in another branch gets.

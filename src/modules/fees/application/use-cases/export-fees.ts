@@ -11,7 +11,7 @@ import { ok, type Result } from "@/shared/lib/result";
 import { isValidPeriod } from "../../domain/ledger";
 
 /**
- * Every receipt of a month, as a CSV (docs/ROADMAP.md, item 3).
+ * Every receipt of a month, as a CSV (docs/internal/ROADMAP.md, item 3).
  *
  * Whoever keeps the centre's books will ask for this in the first month, and the answer
  * cannot be "read it off the screen". Payroll and students already export; the money

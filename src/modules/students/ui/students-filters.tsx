@@ -58,7 +58,7 @@ export function StudentsFilters({
       // data, so it never needs a URL that could be shared or logged.
       // `ensureBom`, not `result.data`: a server action does not return the leading
       // U+FEFF `toCsv` wrote, so without this every export opened in Excel as
-      // mojibake (docs/AUDIT-2026-09.md, finding 13).
+      // mojibake (docs/internal/AUDIT-2026-09.md, finding 13).
       const blob = new Blob([ensureBom(result.data)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -73,7 +73,7 @@ export function StudentsFilters({
 
   /*
    * Disabled as a group while the next screen is being fetched
-   * (docs/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
+   * (docs/internal/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
    * `disabled` here reaches every control inside it, for the keyboard as well as the
    * mouse.
    */

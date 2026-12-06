@@ -45,7 +45,7 @@ export {
  * `getSessionForPrint` above is the application's door and needs a session, which an
  * integration test does not have — it runs against the database as the app role. These
  * are what `tests/integration/tenant-isolation/attendance.test.ts` asserts on: that a
- * by-id lookup is not subject to the log's cap (docs/AUDIT-2026-09.md, finding 14), and
+ * by-id lookup is not subject to the log's cap (docs/internal/AUDIT-2026-09.md, finding 14), and
  * that RLS still refuses a session in another branch. The alternative was a deep import,
  * and CLAUDE.md rule 3 says no — so the module says what it is willing to expose.
  */

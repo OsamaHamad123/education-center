@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * UX audit phase C — the URL as state (docs/UX-AUDIT-2026-09.md, finding 7).
+ * UX audit phase C — the URL as state (docs/internal/UX-AUDIT-2026-09.md, finding 7).
  *
  * A filter is a refinement of the screen you are on, not a place you went to. Every one
  * of them used to `push`, so the back button stopped meaning "leave this screen" and

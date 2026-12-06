@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * The browser's own "you have unsaved changes" prompt, while `when` is true
- * (docs/UX-AUDIT-2026-09.md, finding 5).
+ * (docs/internal/UX-AUDIT-2026-09.md, finding 5).
  *
  * It covers what an in-app check cannot: closing the tab, reloading, typing a different
  * address. The in-app half — the back button on the register — is handled at the link,

@@ -11,7 +11,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 export const metadata: Metadata = { title: ar.contact.title };
 
 /**
- * Who to ring today (docs/MESSAGING-AND-FEES-PLAN.md, P4b).
+ * Who to ring today (docs/internal/MESSAGING-AND-FEES-PLAN.md, P4b).
  *
  * Under `/attendance` rather than `/reports` deliberately: this is not something you read
  * at the end of the month, it is the last thing the office does before going home.

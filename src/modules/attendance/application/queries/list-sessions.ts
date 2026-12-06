@@ -57,7 +57,7 @@ export async function getSessionLog(input: {
   // The `status` filter above the caller has always dropped a typo rather than
   // refusing it, for the reason written at the call site: it is a URL, and a typo in
   // one should not be an error page. The dates and the ids now agree with it
-  // (docs/AUDIT-2026-09.md, findings 1 and 2) — they used to reach Postgres and turn
+  // (docs/internal/AUDIT-2026-09.md, findings 1 and 2) — they used to reach Postgres and turn
   // `?from=abc` into a 500.
   const requested = readDateRange(input);
   const today = todayInCairo();
@@ -123,7 +123,7 @@ function shiftDays(date: string, days: number): string {
 }
 
 /**
- * One session, by its id (docs/AUDIT-2026-09.md, finding 14).
+ * One session, by its id (docs/internal/AUDIT-2026-09.md, finding 14).
  *
  * The print sheet used to find its session by scanning `getSessionLog` over a range of
  * a century — which is capped at 300 rows, newest first. A branch runs roughly four

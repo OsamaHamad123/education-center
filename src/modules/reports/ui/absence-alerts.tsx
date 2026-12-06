@@ -14,7 +14,7 @@ import { StopMessagesButton } from "./stop-messages-button";
  * The WhatsApp link is click-to-chat, now PRE-FILLED from the centre's own template
  * (P4a). Still nothing is queued or sent by a machine: a person reads the message and
  * presses send. A system that messages parents on its own is a system that will one day
- * message the wrong one — see docs/MESSAGING-AND-FEES-PLAN.md for when that changes.
+ * message the wrong one — see docs/internal/MESSAGING-AND-FEES-PLAN.md for when that changes.
  *
  * "آخر تواصل" comes from the audit log, and is the reason the log is written: it is
  * what stops the same family being rung twice in a morning.

@@ -123,7 +123,7 @@ export async function requirePermission(permission: Permission): Promise<Result<
  * identifies a person. `detail`, `where` and the query parameters are all dropped.
  *
  * Exported because `record-login` and `record-logout` were still logging the error
- * object whole (docs/AUDIT-2026-09.md, finding 9) — the two functions closest to
+ * object whole (docs/internal/AUDIT-2026-09.md, finding 9) — the two functions closest to
  * authentication, where the row being written carries the client's address.
  */
 /** Only the first line: a driver appends the query and its parameters below it. */

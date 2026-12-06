@@ -215,7 +215,7 @@ function CellButton({
     <>
       <span className="flex items-center gap-1.5">
         {/*
-          A colour per subject (docs/PRODUCT-REVIEW-2026-09.md). A week of identically
+          A colour per subject (docs/internal/PRODUCT-REVIEW-2026-09.md). A week of identically
           styled cells hides its own pattern; a dot lets the eye read "the same subject
           twice on Sunday" without reading a word. A dot rather than a filled cell,
           because colour must not be the only thing carrying the meaning — the subject

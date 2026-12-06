@@ -14,7 +14,7 @@ import { ar } from "@/shared/i18n/ar";
 import { err, ok, type Result } from "@/shared/lib/result";
 
 /**
- * Changing your own password (docs/AUDIT-2026-09.md, findings 3 and 4).
+ * Changing your own password (docs/internal/AUDIT-2026-09.md, findings 3 and 4).
  *
  * This used to be two calls the browser made in sequence: Better Auth's
  * `changePassword`, then a separate action that cleared `must_change_password`. That
@@ -89,7 +89,7 @@ export async function changeOwnPassword(raw: unknown): Promise<Result<{ userId: 
   // not among them — and a branch admin is exactly who this screen exists for. The
   // previous version ran this update inside a tenant transaction, where RLS silently
   // matched no rows, so the flag never cleared and the admin was returned to this
-  // page forever (docs/AUDIT-2026-09.md, finding 12).
+  // page forever (docs/internal/AUDIT-2026-09.md, finding 12).
   //
   // The fix is not to widen the policy. Letting a branch admin write to their own
   // `user` row means RLS would no longer stop one from changing their own role or

@@ -68,7 +68,7 @@ const securityHeaders = [
 
 /**
  * The uploads directory holds one file: the centre's logo, and SVG is in its allowlist
- * (docs/AUDIT-2026-09.md, finding 7).
+ * (docs/internal/AUDIT-2026-09.md, finding 7).
  *
  * An SVG is a document, not just a picture. Served from this origin under the app's own
  * `script-src 'self' 'unsafe-inline'`, a script inside one runs as the app if the file

@@ -7,7 +7,7 @@ export type ClassWithCounts = Class & { studentCount: number; sessionCount: numb
 
 /**
  * A super admin reads every branch at the RLS layer by design, so their selected
- * branch is applied here as an ordinary filter (see docs/PROGRESS.md). Branch admins
+ * branch is applied here as an ordinary filter (see docs/internal/PROGRESS.md). Branch admins
  * are narrowed by RLS regardless, so this is belt and braces for them.
  */
 function branchScope(ctx: TenantContext) {

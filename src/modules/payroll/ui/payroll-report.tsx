@@ -68,7 +68,7 @@ export function PayrollReportView({ report }: { report: PayrollReport }) {
       // something that can be forwarded or end up in a log.
       // `ensureBom`, not `result.data`: a server action does not return the leading
       // U+FEFF `toCsv` wrote, so without this every export opened in Excel as
-      // mojibake (docs/AUDIT-2026-09.md, finding 13).
+      // mojibake (docs/internal/AUDIT-2026-09.md, finding 13).
       const blob = new Blob([ensureBom(result.data)], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -87,7 +87,7 @@ export function PayrollReportView({ report }: { report: PayrollReport }) {
     <div className="space-y-4">
       {/*
         Disabled as a group while the next report is being fetched
-        (docs/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
+        (docs/internal/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
         `disabled` reaches every control inside it, keyboard included.
       */}
       <fieldset
@@ -149,7 +149,7 @@ export function PayrollReportView({ report }: { report: PayrollReport }) {
 
       {/*
         Payroll is run on a whole month, and the screen opens on month-to-date — the one
-        range nobody ever pays on (docs/PRODUCT-REVIEW-2026-09.md). Two buttons, rather
+        range nobody ever pays on (docs/internal/PRODUCT-REVIEW-2026-09.md). Two buttons, rather
         than changing the default: the month-to-date view is genuinely useful mid-month
         for "what is this costing so far", and taking it away to fix the other thing
         would have been a trade rather than a fix.

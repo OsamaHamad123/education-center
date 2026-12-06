@@ -21,7 +21,7 @@ import { setPortalMessaging } from "../application/use-cases/portal-messaging";
 import type { PortalView } from "../application/queries/get-portal";
 
 /**
- * One child's record, for their parent (docs/PARENT-PORTAL-PLAN.md, P2 and P3).
+ * One child's record, for their parent (docs/internal/PARENT-PORTAL-PLAN.md, P2 and P3).
  *
  * Names are NOT masked here, unlike the anonymous lookup. Masking exists because the
  * lookup answers to anyone holding a code; this answers to a session, and a parent who

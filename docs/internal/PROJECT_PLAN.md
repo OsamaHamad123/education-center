@@ -781,16 +781,16 @@ Printing:
 8. Root layout: `lang="ar" dir="rtl"`, Cairo font, Toaster, base theme colors.
 9. Create folder skeleton (Section 6) with placeholder `index.ts` files; `shared/lib/result.ts`, `time.ts`, `money.ts`, `phone.ts` with unit tests.
 10. Vitest config (unit + integration projects), Playwright config, sample tests.
-11. `docs/PROGRESS.md` from template (Section 17), `docs/decisions/0001-row-level-tenancy.md`.
+11. `docs/internal/PROGRESS.md` from template (Section 17), `docs/decisions/0001-row-level-tenancy.md`.
 12. GitHub Actions CI workflow.
 **Acceptance:** `pnpm dev` shows an Arabic RTL placeholder page; `pnpm typecheck && pnpm lint && pnpm test` pass; DB container runs; a commit with a bad message is rejected; importing a module's internals from another module fails lint.
 
 **Prompt:**
 ```
-Read CLAUDE.md and docs/PROJECT_PLAN.md (sections 4, 5, 6, 13.2 and Phase 0).
+Read CLAUDE.md and docs/internal/PROJECT_PLAN.md (sections 4, 5, 6, 13.2 and Phase 0).
 Implement Phase 0 exactly. Start by showing me a short plan and the list of packages you will install,
 then wait for my approval. After implementing, run typecheck, lint and tests, show results,
-update docs/PROGRESS.md and propose a commit message.
+update docs/internal/PROGRESS.md and propose a commit message.
 ```
 
 ---
@@ -809,7 +809,7 @@ update docs/PROGRESS.md and propose a commit message.
 
 **Prompt:**
 ```
-Implement Phase 1 from docs/PROJECT_PLAN.md (sections 7 and 8 are the source of truth).
+Implement Phase 1 from docs/internal/PROJECT_PLAN.md (sections 7 and 8 are the source of truth).
 Show me the schema design as a list of tables/constraints first and flag anything you think is wrong
 or missing before writing code. Then implement, including RLS policies, seed data and isolation tests.
 Run all checks and update PROGRESS.md.
@@ -831,7 +831,7 @@ Run all checks and update PROGRESS.md.
 
 **Prompt:**
 ```
-Implement Phase 2 from docs/PROJECT_PLAN.md (sections 3, 5.2–5.5, 9, 11, 12).
+Implement Phase 2 from docs/internal/PROJECT_PLAN.md (sections 3, 5.2–5.5, 9, 11, 12).
 Plan first, then build. Verify Better Auth API against its current docs. Include the tests listed.
 ```
 
@@ -843,7 +843,7 @@ Plan first, then build. Verify Better Auth API against its current docs. Include
 
 **Prompt:**
 ```
-Implement Phase 3 from docs/PROJECT_PLAN.md. Follow module layering strictly (domain/application/infrastructure/ui).
+Implement Phase 3 from docs/internal/PROJECT_PLAN.md. Follow module layering strictly (domain/application/infrastructure/ui).
 Reuse shared DataTable, PageHeader, EmptyState components (create them if missing).
 ```
 
@@ -855,7 +855,7 @@ Reuse shared DataTable, PageHeader, EmptyState components (create them if missin
 
 **Prompt:**
 ```
-Implement Phase 4 from docs/PROJECT_PLAN.md (sections 7.3, 7.5, 7.6, 10.2, 10.3).
+Implement Phase 4 from docs/internal/PROJECT_PLAN.md (sections 7.3, 7.5, 7.6, 10.2, 10.3).
 Write domain tests for enrollment transitions (create, change class, transfer, archive, restore) before the use cases.
 ```
 
@@ -867,7 +867,7 @@ Write domain tests for enrollment transitions (create, change class, transfer, a
 
 **Prompt:**
 ```
-Implement Phase 5 from docs/PROJECT_PLAN.md (sections 7.7–7.9, 9, 3). Plan first.
+Implement Phase 5 from docs/internal/PROJECT_PLAN.md (sections 7.7–7.9, 9, 3). Plan first.
 ```
 
 ---
@@ -878,7 +878,7 @@ Implement Phase 5 from docs/PROJECT_PLAN.md (sections 7.7–7.9, 9, 3). Plan fir
 
 **Prompt:**
 ```
-Implement Phase 6 from docs/PROJECT_PLAN.md (sections 7.10–7.12, 10.4, 12 printing).
+Implement Phase 6 from docs/internal/PROJECT_PLAN.md (sections 7.10–7.12, 10.4, 12 printing).
 Start with the pure domain function compute-periods and its tests, then the conflict checking, then UI.
 ```
 
@@ -890,7 +890,7 @@ Start with the pure domain function compute-periods and its tests, then the conf
 
 **Prompt:**
 ```
-Implement Phase 7 from docs/PROJECT_PLAN.md (sections 7.13, 7.14, 8 teacher policies, 10.5, 12 attendance UX).
+Implement Phase 7 from docs/internal/PROJECT_PLAN.md (sections 7.13, 7.14, 8 teacher policies, 10.5, 12 attendance UX).
 Mobile experience is the priority: show me the screen layout plan before building.
 ```
 
@@ -902,7 +902,7 @@ Mobile experience is the priority: show me the screen layout plan before buildin
 
 **Prompt:**
 ```
-Implement Phase 8 from docs/PROJECT_PLAN.md (sections 10.6, 10.7, 12 printing).
+Implement Phase 8 from docs/internal/PROJECT_PLAN.md (sections 10.6, 10.7, 12 printing).
 Aggregate in SQL (not in JS loops over thousands of rows), but keep the money rules in the pure domain function and test both agree.
 ```
 
@@ -914,7 +914,7 @@ Aggregate in SQL (not in JS loops over thousands of rows), but keep the money ru
 
 **Prompt:**
 ```
-Implement Phase 9 from docs/PROJECT_PLAN.md (sections 10.8, 10.9). Treat the public lookup as a security feature:
+Implement Phase 9 from docs/internal/PROJECT_PLAN.md (sections 10.8, 10.9). Treat the public lookup as a security feature:
 list the attack scenarios you are defending against, then implement and test each.
 ```
 
@@ -926,7 +926,7 @@ list the attack scenarios you are defending against, then implement and test eac
 
 **Prompt:**
 ```
-Implement Phase 10 from docs/PROJECT_PLAN.md (section 13). Produce a security review report of the whole codebase first
+Implement Phase 10 from docs/internal/PROJECT_PLAN.md (section 13). Produce a security review report of the whole codebase first
 (tenant isolation, auth, input validation, lookup), fix findings, then do deployment work.
 ```
 
@@ -940,7 +940,7 @@ Implement Phase 10 from docs/PROJECT_PLAN.md (section 13). Produce a security re
 - [ ] All user-facing text in Arabic from `ar.ts`; RTL verified on mobile width.
 - [ ] Loading / empty / error states exist.
 - [ ] Mutations audited.
-- [ ] `docs/PROGRESS.md` updated; commit message proposed.
+- [ ] `docs/internal/PROGRESS.md` updated; commit message proposed.
 
 ---
 

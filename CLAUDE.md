@@ -1,7 +1,7 @@
 # CLAUDE.md — Multi-Branch Education Center System
 
 > This file is read automatically by Claude Code at the start of every session.
-> The full specification lives in `docs/PROJECT_PLAN.md`. Progress is tracked in `docs/PROGRESS.md`.
+> The full specification lives in `docs/internal/PROJECT_PLAN.md`. Progress is tracked in `docs/internal/PROGRESS.md`.
 
 ## What we are building
 
@@ -78,11 +78,11 @@ pnpm db:studio      # drizzle studio
 
 ## Workflow for every task
 
-1. Read `docs/PROGRESS.md` and the relevant phase in `docs/PROJECT_PLAN.md`.
+1. Read `docs/internal/PROGRESS.md` and the relevant phase in `docs/internal/PROJECT_PLAN.md`.
 2. For anything non-trivial, present a short plan first and wait for approval.
 3. Implement in small steps. Write/update tests alongside code (domain logic → unit tests first).
 4. Before saying "done": run `pnpm typecheck && pnpm lint && pnpm test`. All must pass. Fix, don't skip.
-5. Update `docs/PROGRESS.md` (what was done, decisions, open issues).
+5. Update `docs/internal/PROGRESS.md` (what was done, decisions, open issues).
 6. Suggest a Conventional Commit message, e.g. `feat(attendance): add quick marking screen`.
 7. Do NOT start the next phase until the user confirms.
 
@@ -91,7 +91,7 @@ pnpm db:studio      # drizzle studio
 - Never disable RLS, lint rules, type checks or tests to make something pass.
 - Never commit `.env` or secrets. Never log passwords, access codes or full phone numbers.
 - Never run destructive DB commands (`drop`, `truncate`, `db push --force`) without explicit permission.
-- Never invent requirements. If the spec is ambiguous, ask, and record the decision in `docs/PROGRESS.md`.
+- Never invent requirements. If the spec is ambiguous, ask, and record the decision in `docs/internal/PROGRESS.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -1,7 +1,7 @@
 # Portal security review — phase P6
 
 Reviewed on 2026-09-16, the day after P1–P3 shipped, against
-`docs/PARENT-PORTAL-PLAN.md` phase P6 and the "Never do" list in `CLAUDE.md`.
+`docs/internal/PARENT-PORTAL-PLAN.md` phase P6 and the "Never do" list in `CLAUDE.md`.
 
 Scope: everything a parent can reach — `/portal`, `/portal/print`, the sign-in and
 sign-out actions, `portal_sessions`, and the three `app_portal_*` functions.

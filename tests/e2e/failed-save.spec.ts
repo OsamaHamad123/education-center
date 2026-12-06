@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * UX audit phase A — the failure path (docs/UX-AUDIT-2026-09.md, findings 1 and 4).
+ * UX audit phase A — the failure path (docs/internal/UX-AUDIT-2026-09.md, findings 1 and 4).
  *
  * These abort the request in flight, which is the case every mutating component was
  * missing: not "the server said no" but "the server did not answer". React re-throws a
@@ -97,7 +97,7 @@ test.describe("the error page", () => {
 
     // Either the boundary shows, in which case the text must not point at a number
     // that is not there, or nothing happens — both are acceptable; the wrong text is
-    // not (docs/UX-AUDIT-2026-09.md, finding 4).
+    // not (docs/internal/UX-AUDIT-2026-09.md, finding 4).
     const body = await page.locator("body").innerText();
     if (body.includes("حدث خطأ غير متوقع")) {
       expect(body).not.toContain("بالرقم أدناه");

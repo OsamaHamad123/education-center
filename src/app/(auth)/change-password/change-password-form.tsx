@@ -15,7 +15,7 @@ import { useAction } from "@/shared/ui/use-action";
 /**
  * One call, not two. The old form changed the password in the browser and then asked
  * a second action to clear `must_change_password` — which could be called on its own
- * (docs/AUDIT-2026-09.md, finding 3). Every rule that matters now lives in
+ * (docs/internal/AUDIT-2026-09.md, finding 3). Every rule that matters now lives in
  * `changeOwnPassword`; this component only reports what it says.
  */
 export function ChangePasswordForm() {

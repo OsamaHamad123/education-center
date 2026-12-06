@@ -27,7 +27,7 @@ export const LOOKUP_LIMITS = {
  * Sign-in rate limiting (section 9).
  *
  * A per-IP request budget, not a per-account failure lockout — see the comment in
- * `shared/auth/auth.ts` for why, and docs/PROGRESS.md for the follow-up.
+ * `shared/auth/auth.ts` for why, and docs/internal/PROGRESS.md for the follow-up.
  */
 export const LOGIN_LIMITS = {
   maxAttemptsPerIp: 20,
@@ -54,7 +54,7 @@ export const LOGIN_LOCKOUT = {
 } as const;
 
 /**
- * Minimum password lengths (docs/AUDIT-2026-09.md, finding 4).
+ * Minimum password lengths (docs/internal/AUDIT-2026-09.md, finding 4).
  *
  * Better Auth's own `minPasswordLength` has to be 6, because a teacher signs in with
  * a six-digit access code. Admins inherited that floor without anyone choosing it,

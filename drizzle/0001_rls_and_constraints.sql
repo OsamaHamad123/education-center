@@ -460,7 +460,7 @@ CREATE POLICY "user_update" ON "user" FOR UPDATE USING (
 
 -- session, account and verification are keyed by user id and are managed entirely by
 -- Better Auth, which runs outside a tenant context. They stay unrestricted by RLS and
--- are protected by the application layer; see docs/internal/PROGRESS.md.
+-- are protected by the application layer; see docs/PROGRESS.md.
 
 -- -----------------------------------------------------------------------------
 -- 19. Grants for school_app

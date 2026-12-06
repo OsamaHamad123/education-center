@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Message templates, and a record that somebody was contacted
--- (docs/internal/MESSAGING-AND-FEES-PLAN.md, phases P4a and P4b).
+-- (docs/MESSAGING-AND-FEES-PLAN.md, phases P4a and P4b).
 --
 -- Today the absence alerts open WhatsApp with NOTHING in it. Every message is
 -- typed by hand, every one is worded differently, and nothing anywhere records

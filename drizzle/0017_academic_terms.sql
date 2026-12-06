@@ -1,5 +1,5 @@
 -- =============================================================================
--- Academic terms (§16 question 7; docs/internal/ROADMAP.md, item 4).
+-- Academic terms (§16 question 7; docs/ROADMAP.md, item 4).
 --
 -- The plan's own default was "date ranges only; add `academic_years` later", and
 -- every report has worked on date ranges since. That default held for ten phases —

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Travel time between branches (§16 question 4; docs/internal/ROADMAP.md, "also open").
+-- Travel time between branches (§16 question 4; docs/ROADMAP.md, "also open").
 --
 -- The plan's default was "none in v1", and it held: a teacher double-booked at the
 -- same MOMENT has been refused since Phase 6, by a gist exclusion constraint across

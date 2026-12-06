@@ -1,5 +1,5 @@
 -- =============================================================================
--- The parent portal (docs/internal/PARENT-PORTAL-PLAN.md, phases P1–P3).
+-- The parent portal (docs/PARENT-PORTAL-PLAN.md, phases P1–P3).
 --
 -- Three decisions are worth reading before the SQL.
 --
@@ -45,7 +45,7 @@ CREATE INDEX IF NOT EXISTS portal_sessions_expiry_idx ON portal_sessions (expire
 -- The portal deliberately reuses the lookup's credential — a student code and the
 -- last four digits of the parent's phone — rather than a one-time code, because a
 -- one-time code needs a messaging provider that does not exist yet
--- (docs/internal/PARENT-PORTAL-PLAN.md, Q2). What the portal adds on top is a session, so
+-- (docs/PARENT-PORTAL-PLAN.md, Q2). What the portal adds on top is a session, so
 -- the credential is typed once a month instead of once a visit.
 --
 -- It returns the phone HASH, never the phone: the caller gets an identity it can

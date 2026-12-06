@@ -1,5 +1,5 @@
 -- =============================================================================
--- The money the centre COLLECTS (docs/internal/MESSAGING-AND-FEES-PLAN.md, phase P5).
+-- The money the centre COLLECTS (docs/MESSAGING-AND-FEES-PLAN.md, phase P5).
 --
 -- Until now this product knew what a teacher had EARNED and nothing about what a
 -- student had paid: twenty-three tables and not one of them held money coming in.

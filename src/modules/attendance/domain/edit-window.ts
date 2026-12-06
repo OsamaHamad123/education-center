@@ -32,7 +32,7 @@ export type MarkingRequest = {
 
 export function canMarkAttendance(request: MarkingRequest): MarkingViolation | null {
   // A register for a day that has not happened is not a late edit, it is fiction.
-  // The plan does not spell this out; see the decision recorded in docs/PROGRESS.md.
+  // The plan does not spell this out; see the decision recorded in docs/internal/PROGRESS.md.
   if (request.sessionDate > request.today) return "FUTURE_DATE";
 
   if (request.role === "teacher") {

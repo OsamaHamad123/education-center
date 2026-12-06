@@ -34,7 +34,7 @@ export default function ErrorBoundary({
       {/*
         Two bodies, because only a SERVER error carries a digest. The one text used to
         send everybody looking for "الرقم أدناه" on a screen that, for any client-side
-        error, has no number on it (docs/UX-AUDIT-2026-09.md, finding 4).
+        error, has no number on it (docs/internal/UX-AUDIT-2026-09.md, finding 4).
       */}
       <p className="text-muted-foreground max-w-sm text-sm">
         {error.digest ? ar.errors.unexpectedBody : ar.errors.unexpectedBodyNoDigest}

@@ -1,6 +1,6 @@
 -- =============================================================================
--- Hardening the parent portal (docs/PARENT-PORTAL-PLAN.md, phase P6;
--- docs/PORTAL-REVIEW-2026-09.md, findings 2, 5 and 6).
+-- Hardening the parent portal (docs/internal/PARENT-PORTAL-PLAN.md, phase P6;
+-- docs/internal/PORTAL-REVIEW-2026-09.md, findings 2, 5 and 6).
 --
 -- P1–P3 built the portal. This migration is the review of it, and it changes the
 -- database in three places.

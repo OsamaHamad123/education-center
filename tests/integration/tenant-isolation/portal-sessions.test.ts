@@ -19,7 +19,7 @@ import {
 import * as schema from "@/shared/db/schema";
 
 /**
- * The portal's hardening pass (docs/PORTAL-REVIEW-2026-09.md, phase P6).
+ * The portal's hardening pass (docs/internal/PORTAL-REVIEW-2026-09.md, phase P6).
  *
  * The portal is the first authenticated surface in this product that is not staff, and
  * it is the only one whose boundary is a WHERE clause inside a SECURITY DEFINER function
@@ -207,7 +207,7 @@ describe("how a parent's access ends", () => {
 
 describe("the rollout switches", () => {
   /**
-   * docs/PARENT-PORTAL-PLAN.md, P7. "One branch, one month" is not executable with one
+   * docs/internal/PARENT-PORTAL-PLAN.md, P7. "One branch, one month" is not executable with one
    * centre-wide switch, so there are two — and the value of a staged rollout is entirely
    * in the pulling back, which is the half nobody tests.
    *

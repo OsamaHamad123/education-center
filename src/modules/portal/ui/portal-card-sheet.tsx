@@ -5,7 +5,7 @@ import { PrintSheet } from "@/shared/ui/print-sheet";
 import type { PortalCard } from "../application/queries/get-portal-card";
 
 /**
- * Four identical cards on one A4 sheet (docs/PARENT-PORTAL-PLAN.md, P7).
+ * Four identical cards on one A4 sheet (docs/internal/PARENT-PORTAL-PLAN.md, P7).
  *
  * Four rather than one because the office hands these out at the desk by the handful,
  * and a sheet that yields one card is a sheet nobody prints twice. Dashed borders,

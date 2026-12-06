@@ -1,25 +1,21 @@
-# نظام إدارة مركز تعليمي متعدد الفروع
-
-Multi-Branch Education Center Management System — نظام ويب عربي (RTL) خفيف ومُحسَّن للهاتف المحمول لإدارة
-مركز تعليمي له عدة فروع: الفروع، الشُعب، الطلاب، المعلمون، الجداول الأسبوعية، الحضور اليومي، مستحقات
-المعلمين، التقارير القابلة للطباعة، بوابة المعلم، وصفحة استعلام عامة لأولياء الأمور والطلاب.
+# Education Center — Multi-Branch Management System
 
 [![CI](https://github.com/OsamaHamad123/education-center/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OsamaHamad123/education-center/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/OsamaHamad123/education-center/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/OsamaHamad123/education-center/actions/workflows/codeql.yml)
 
-> **In English:** an Arabic, right-to-left, mobile-first system for running a tutoring centre across several
-> branches — classes, timetables, attendance, fees, teacher payroll, a teacher portal and a parent portal.
-> A modular monolith on Next.js, TypeScript and PostgreSQL. Each branch's data is isolated twice: in the
-> application layer and by PostgreSQL Row Level Security, which the integration suite tests against a real
-> database. 730 unit and integration tests, plus Playwright end-to-end tests on desktop and mobile.
-
-## English overview
-
 **Multi-branch tutoring-centre system on Next.js 16 + PostgreSQL: Arabic RTL, mobile-first, with branch data isolated by Row Level Security.**
+
+An Arabic, right-to-left, mobile-first web app for running a tutoring centre across several branches —
+classes, timetables, attendance, fees, teacher payroll, a teacher portal and a parent portal. A modular
+monolith on Next.js, TypeScript and PostgreSQL. Each branch's data is isolated twice: in the application
+layer and by PostgreSQL Row Level Security, which the integration suite tests against a real database.
+730 unit and integration tests, plus 420 Playwright end-to-end tests on desktop and mobile viewports.
 
 <img src="docs/screenshots/overview.png" alt="Education center overview: dashboard and mobile attendance, 76 RLS policies, Playwright e2e" width="720">
 
-### Features
+> Arabic documentation: see [بالعربية](#بالعربية) below.
+
+## Features
 
 - Branches, classes and students with the full enrolment lifecycle
 - Teachers, weekly timetables computed from the school bell, and daily attendance (mobile-first)
@@ -27,21 +23,41 @@ Multi-Branch Education Center Management System — نظام ويب عربي (RT
 - Teacher portal (today's sessions) and a parent/student portal with a public lookup page
 - Roles: central admin and per-branch admins, with login lockout and an audited public lookup
 
-### Tech stack
+## Screenshots
+
+<table>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/dashboard.png" alt="Central admin dashboard: attendance and fees per branch"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/timetable.png" alt="A class's weekly timetable, computed from the school bell"></td>
+    <td><img src="docs/screenshots/money-report.png" alt="Money report: collected, overdue and teacher payroll per branch"></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/attendance-mobile.png" alt="Taking attendance on a phone" width="300">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/teacher-portal-mobile.png" alt="Teacher portal: today's sessions" width="300">
+</p>
+
+<sub>Screenshots use demo data from <code>pnpm db:seed</code>.</sub>
+
+## Tech stack
 
 Next.js 16 (App Router) · React 19 · TypeScript strict · PostgreSQL 16 + Drizzle ORM · Better Auth · Zod ·
 Tailwind CSS + shadcn/ui (RTL) · Vitest + Playwright · pnpm · Docker Compose + Caddy for deployment.
 
-### Architecture
+## Architecture
 
 A modular monolith: each module in `src/modules/<module>/` has `domain/` (pure logic), `application/`
 (use cases + Zod schemas), `infrastructure/` (Drizzle repositories) and `ui/`. Lint rules forbid deep
 imports between modules and framework imports in `domain/`. Branch isolation is enforced twice: in the
 application layer (`TenantContext` + `withTenant`) and in PostgreSQL Row Level Security. The app connects
 with a role that cannot bypass RLS; migrations run with a separate owner role.
-See [ADR 0001](docs/decisions/0001-row-level-tenancy.md).
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [ADR 0001](docs/decisions/0001-row-level-tenancy.md).
 
-### Run it
+## Run it
 
 Node.js 22+, pnpm and Docker:
 
@@ -52,9 +68,14 @@ pnpm db:up && pnpm db:migrate && pnpm db:seed
 pnpm dev   # http://localhost:3000
 ```
 
-Quality gate: `pnpm typecheck && pnpm lint && pnpm test`; end-to-end: `pnpm test:e2e`.
+Demo logins: `admin` (central admin) and `admin_nsr` / `admin_obr` / `admin_giz` (branch admins), password
+`Password123!`. Teachers sign in with their phone number and code `123456`.
 
-### What I built
+Quality gate: `pnpm typecheck && pnpm lint && pnpm test`; end-to-end: `pnpm test:e2e`.
+CI runs lint, type checks, unit and integration tests on every push and pull request; the Playwright
+suite runs on pushes to `main`.
+
+## What I built
 
 I designed and built this system end to end:
 
@@ -63,29 +84,30 @@ I designed and built this system end to end:
 - 730 unit and integration tests and Playwright end-to-end tests on desktop and mobile viewports;
 - production deployment with Docker Compose, Caddy (automatic HTTPS) and encrypted daily backups with a restore drill ([`docs/RUNBOOK.md`](docs/RUNBOOK.md)).
 
-Screenshots below use demo data from `pnpm db:seed`.
+## Documentation
 
-## لقطات الشاشة
+- [Architecture](docs/ARCHITECTURE.md) and [architecture decision records](docs/decisions)
+- [Security review](docs/SECURITY-REVIEW.md)
+- [Runbook: deployment, backups and restore](docs/RUNBOOK.md)
+- [Changelog](CHANGELOG.md)
 
-<table>
-  <tr>
-    <td colspan="2"><img src="docs/screenshots/dashboard.png" alt="لوحة التحكم للإدارة العامة: الحضور والمستحقات لكل فرع"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/timetable.png" alt="الجدول الأسبوعي لشعبة، محسوب من جرس المدرسة"></td>
-    <td><img src="docs/screenshots/money-report.png" alt="تقرير مال المركز: المحصّل والمتأخر ومستحقات المعلمين لكل فرع"></td>
-  </tr>
-</table>
+## License
 
-<p align="center">
-  <img src="docs/screenshots/attendance-mobile.png" alt="تسجيل الحضور على الهاتف" width="300">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/teacher-portal-mobile.png" alt="بوابة المعلم: حصص اليوم" width="300">
-</p>
+All rights reserved. The code is published for viewing only; no licence is granted to use, copy or modify it.
 
-<sub>البيانات في اللقطات تجريبية من <code>pnpm db:seed</code>.</sub>
+---
 
-## الحالة
+## بالعربية
+
+<div dir="rtl">
+
+**نظام إدارة مركز تعليمي متعدد الفروع** — نظام ويب عربي (RTL) خفيف ومُحسَّن للهاتف المحمول لإدارة
+مركز تعليمي له عدة فروع: الفروع، الشُعب، الطلاب، المعلمون، الجداول الأسبوعية، الحضور اليومي، مستحقات
+المعلمين، التقارير القابلة للطباعة، بوابة المعلم، وصفحة استعلام عامة لأولياء الأمور والطلاب.
+
+</div>
+
+### الحالة
 
 اكتملت **كل المراحل من 0 إلى 10**: التأسيس، قاعدة البيانات وسياسات عزل الفروع (RLS)، المصادقة
 والأدوار، شاشات الإدارة العامة، الشُعب والطلاب بكامل دورة القيد، المعلمون وأجورهم، محرك الجداول،
@@ -94,20 +116,20 @@ Screenshots below use demo data from `pnpm db:seed`.
 **730 اختباراً** (497 وحدة + 233 تكامل على PostgreSQL حقيقي) و **420 اختبار e2e** بـ Playwright
 على مقاسي سطح المكتب والهاتف.
 
-- المواصفات الكاملة: [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)
+- المواصفات الكاملة: [`docs/internal/PROJECT_PLAN.md`](docs/internal/PROJECT_PLAN.md)
 - قواعد العمل لكل جلسة: [`CLAUDE.md`](CLAUDE.md)
-- سجل التقدم والقرارات: [`docs/PROGRESS.md`](docs/PROGRESS.md)
+- سجل التقدم والقرارات: [`docs/internal/PROGRESS.md`](docs/internal/PROGRESS.md)
 - **المراجعة الأمنية**: [`docs/SECURITY-REVIEW.md`](docs/SECURITY-REVIEW.md)
 - **دليل التشغيل (نسخ احتياطي واستعادة)**: [`docs/RUNBOOK.md`](docs/RUNBOOK.md)
 - قرارات معمارية (ADR): [`docs/decisions/`](docs/decisions)
 
-## التقنيات
+### التقنيات
 
 Next.js (App Router) + TypeScript strict · PostgreSQL 16 + Drizzle ORM · Better Auth · Zod ·
 Tailwind CSS + shadcn/ui (RTL، خط Cairo) · TanStack Table · date-fns
 (المنطقة الزمنية دائماً `Africa/Cairo`) · Vitest + Playwright · pnpm + Docker Compose.
 
-## البنية
+### البنية
 
 معمارية Modular Monolith بطبقات صارمة داخل `src/modules/<module>/`:
 
@@ -122,7 +144,7 @@ index.ts         الواجهة العامة للوحدة — الاستيراد
 عزل الفروع مطبَّق على طبقتين: طبقة التطبيق (`TenantContext` + `withTenant`) وطبقة قاعدة البيانات
 (Row Level Security). التفاصيل في [ADR 0001](docs/decisions/0001-row-level-tenancy.md).
 
-## البدء
+### البدء
 
 مطلوب: Node.js 22+، pnpm، و Docker Desktop.
 
@@ -157,17 +179,17 @@ pnpm typecheck && pnpm lint && pnpm test
 | `pnpm db:up` / `db:migrate` / `db:seed` / `db:studio` | قاعدة البيانات            |
 | `pnpm create-super-admin`                             | إنشاء أول حساب إدارة عامة |
 
-### قواعد معمارية مفروضة بالـ lint
+#### قواعد معمارية مفروضة بالـ lint
 
 - لا يُستورد من وحدة أخرى إلا عبر واجهتها العامة `@/modules/<module>` — الاستيراد العميق خطأ lint.
 - طبقة `domain/` لا تستورد `next` أو `react` أو `drizzle-orm` أو `@/shared/db` — خطأ lint.
 
-## النشر على خادم جديد
+### النشر على خادم جديد
 
 خادم واحد (2 vCPU / 4GB) عليه Docker، وأربع حاويات: قاعدة البيانات، حاوية ترحيلات تعمل مرة واحدة،
 التطبيق، و Caddy لشهادة HTTPS تلقائية، بالإضافة إلى حاوية نسخ احتياطي.
 
-### 1. المتغيرات
+#### 1. المتغيرات
 
 ```bash
 cp .env.example .env.production
@@ -190,7 +212,7 @@ cp .env.example .env.production
 الفصل بين `DATABASE_URL` و`DATABASE_OWNER_URL` ليس تنظيماً: التطبيق يتصل بدور **لا يستطيع تجاوز
 RLS**، وهو السطر الذي يجعل كل سياسة عزل في المنتج ذات معنى.
 
-### 2. الإقلاع
+#### 2. الإقلاع
 
 ```bash
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
@@ -199,7 +221,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 الترتيب مفروض: القاعدة تُقلع، ثم حاوية `migrate` تطبّق الترحيلات بدور المالك وتنتهي بنجاح، وعندها
 فقط يبدأ التطبيق. تطبيق لا يعرف مخطط قاعدته لا يجب أن يقبل طلباً.
 
-### 3. أول حساب
+#### 3. أول حساب
 
 ```bash
 docker compose -f docker-compose.prod.yml exec -it app node -e "console.log('use the host shell')"
@@ -210,20 +232,20 @@ DATABASE_OWNER_URL="..." pnpm create-super-admin
 يسأل عن الاسم واسم المستخدم وكلمة المرور تفاعلياً — لا يأخذها كوسيط سطر أوامر، لأن الوسيط ينتهي
 في سجل الأوامر وفي `ps`.
 
-### 4. التحقق
+#### 4. التحقق
 
 ```bash
 curl -s https://your-domain/api/health        # {"status":"ok"} — ويفحص القاعدة فعلاً
 curl -sI https://your-domain/lookup | grep -i security
 ```
 
-## النسخ الاحتياطي والاستعادة
+### النسخ الاحتياطي والاستعادة
 
 نسخة يومية بصيغة `pg_dump --format=custom` مشفّرة بـ AES-256، تُحفظ 14 يوماً، ويتم **التحقق من كل
 نسخة بقراءتها** قبل حذف القديمة. التفاصيل وتمرين الاستعادة في [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
 نسخة لم يقرأها أحد ليست نسخة احتياطية — نفّذ تمرين الاستعادة قبل التشغيل الفعلي.
 
-## الترخيص
+### الترخيص
 
 جميع الحقوق محفوظة. الكود منشور للاطلاع فقط، ولا يُمنح أي ترخيص لاستخدامه أو نسخه أو تعديله.

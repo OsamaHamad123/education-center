@@ -8,7 +8,7 @@ import { ar } from "@/shared/i18n/ar";
 import { err, ok, type Result } from "@/shared/lib/result";
 
 /**
- * What the office prints and hands to a parent (docs/PARENT-PORTAL-PLAN.md, P7).
+ * What the office prints and hands to a parent (docs/internal/PARENT-PORTAL-PLAN.md, P7).
  *
  * The plan's rollout bullet is "a printed card: the URL, what it does, and the office's
  * number when it does not" — the last clause being the important one. A family that

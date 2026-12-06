@@ -70,7 +70,7 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
 
 /**
  * The sheet closes when the route CHANGES, not when a link is tapped
- * (docs/UX-AUDIT-2026-09.md, finding 2).
+ * (docs/internal/UX-AUDIT-2026-09.md, finding 2).
  *
  * Closing on click meant that on a phone — which is where the teachers are, on the
  * connection this audit was about — a tap made the menu vanish and then nothing happened
@@ -137,7 +137,7 @@ function NavLink({ item }: { item: NavItem }) {
 }
 
 /**
- * The spinner on the item you just tapped (docs/UX-AUDIT-2026-09.md, finding 2).
+ * The spinner on the item you just tapped (docs/internal/UX-AUDIT-2026-09.md, finding 2).
  *
  * `useLinkStatus` reports the pending state of the Link it sits inside, so the feedback
  * lands on the thing that was clicked rather than on the page that has not arrived.

@@ -59,7 +59,7 @@ export async function getPayrollReport(input: {
   if (!auth.ok) return auth;
 
   // Parsed, not trusted: this comes from a query string, and an unusable value is
-  // treated as an absent one (docs/AUDIT-2026-09.md, findings 1 and 2). `?from=abc`
+  // treated as an absent one (docs/internal/AUDIT-2026-09.md, findings 1 and 2). `?from=abc`
   // and `?teacherId=not-a-uuid` both used to reach Postgres and surface as a 500.
   const requested = readDateRange(input);
   const today = todayInCairo();

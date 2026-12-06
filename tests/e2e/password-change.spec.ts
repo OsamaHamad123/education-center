@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Audit phase A — sign-in and the account (docs/AUDIT-2026-09.md, findings 3, 4, 5).
+ * Audit phase A — sign-in and the account (docs/internal/AUDIT-2026-09.md, findings 3, 4, 5).
  *
  * These assert on what the SERVER does, because that is precisely what was wrong: the
  * forced password change could be cleared by an action that checked nothing, the

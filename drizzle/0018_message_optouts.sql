@@ -1,5 +1,5 @@
 -- =============================================================================
--- "Stop messaging me" (docs/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
+-- "Stop messaging me" (docs/internal/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
 --
 -- P4c as a whole waits on §16 question 8 — which provider, what budget, and who
 -- reads the replies. This is the one step of it that does not, and the one the

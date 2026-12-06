@@ -65,7 +65,7 @@ export function LoginForm() {
       }
 
       // `startsWith("/")` is not enough: `//evil.com` passes it and is a different
-      // origin (docs/AUDIT-2026-09.md, finding 5).
+      // origin (docs/internal/AUDIT-2026-09.md, finding 5).
       router.replace(safeRedirectPath(params.get("next"), window.location.origin));
       router.refresh();
     });

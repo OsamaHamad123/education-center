@@ -10,7 +10,7 @@ const cairo = Cairo({
   variable: "--font-sans",
   // `swap`, deliberately. `optional` was measured as an alternative and moved the
   // Largest Contentful Paint not at all (4.0s → 4.1s), so it would have changed how
-  // the product looks on a first visit for nothing. See docs/PROGRESS.md.
+  // the product looks on a first visit for nothing. See docs/internal/PROGRESS.md.
   display: "swap",
 });
 

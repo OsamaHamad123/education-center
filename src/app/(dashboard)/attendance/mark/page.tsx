@@ -23,7 +23,7 @@ export default async function MarkAttendancePage({
   // on today when its date is unusable. This screen is the one you WRITE on, and
   // silently marking a register for a day the user did not ask for is worse than an
   // error page. `isIsoDate` rather than the old regex, which passed `2026-02-31`
-  // straight through to a throw (docs/AUDIT-2026-09.md, finding 1).
+  // straight through to a throw (docs/internal/AUDIT-2026-09.md, finding 1).
   const parsed = z
     .object({
       classId: z.uuid(),

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * UX audit phase B — knowing the app is working (docs/UX-AUDIT-2026-09.md, findings 2
+ * UX audit phase B — knowing the app is working (docs/internal/UX-AUDIT-2026-09.md, findings 2
  * and 3).
  *
  * Both findings are about the same silence, and they are fixed by two different things,

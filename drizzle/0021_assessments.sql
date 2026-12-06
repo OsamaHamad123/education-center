@@ -5,7 +5,7 @@
 -- the fee ledger. The centre asked for grades in it, and grades did not exist
 -- ANYWHERE in this product: no table, no screen, no column.
 --
--- `docs/PARENT-PORTAL-PLAN.md` section 5 said so a year ago, and said what to do
+-- `docs/internal/PARENT-PORTAL-PLAN.md` section 5 said so a year ago, and said what to do
 -- about it: "Grades and exams. Not in the product, and a portal is not where to
 -- add them." So this migration builds them where they belong — in the centre's own
 -- product, entered by the people who mark the papers — and a SECOND migration

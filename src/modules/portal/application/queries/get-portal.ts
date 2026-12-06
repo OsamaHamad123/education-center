@@ -17,7 +17,7 @@ import {
 import { currentParent } from "../use-cases/portal-session";
 
 /**
- * What the portal shows (docs/PARENT-PORTAL-PLAN.md, P2 and P3).
+ * What the portal shows (docs/internal/PARENT-PORTAL-PLAN.md, P2 and P3).
  *
  * Both queries start from the SESSION, never from the URL. The screens carry a student
  * id because a parent may have more than one child, and that id is passed down to SQL

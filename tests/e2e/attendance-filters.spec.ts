@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Audit phase C — attendance (docs/AUDIT-2026-09.md, findings 1 and 2).
+ * Audit phase C — attendance (docs/internal/AUDIT-2026-09.md, findings 1 and 2).
  *
  * The same class of bug as phase B, on the screens that are used every day rather than
  * at the end of a month. One difference matters and is asserted below: the board falls

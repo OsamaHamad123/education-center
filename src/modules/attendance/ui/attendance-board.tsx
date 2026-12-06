@@ -159,7 +159,7 @@ function PeriodRow({
   isNow: boolean;
 }) {
   // The unmarked one is the only row that needs the eye, and it used to look like all
-  // the others (docs/PRODUCT-REVIEW-2026-09.md).
+  // the others (docs/internal/PRODUCT-REVIEW-2026-09.md).
   const needsMarking = period.status === "unmarked";
 
   return (

@@ -37,7 +37,7 @@ export type StudentRow = {
 
 /**
  * The branch a super admin has selected is applied HERE, as an ordinary filter: RLS
- * deliberately no longer scopes their reads (see docs/PROGRESS.md). A branch admin is
+ * deliberately no longer scopes their reads (see docs/internal/PROGRESS.md). A branch admin is
  * narrowed by RLS anyway, and `ctx.branchId` is their own branch, so the same clause
  * is correct for both.
  */

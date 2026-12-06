@@ -43,7 +43,7 @@ export function AuditFilters({
 
   /*
    * Disabled as a group while the next screen is being fetched
-   * (docs/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
+   * (docs/internal/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
    * `disabled` here reaches every control inside it, for the keyboard as well as the
    * mouse.
    */

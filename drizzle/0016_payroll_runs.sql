@@ -1,5 +1,5 @@
 -- =============================================================================
--- Paying the teachers (docs/PRODUCT-REVIEW-2026-09.md, finding 2 — "the biggest
+-- Paying the teachers (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 2 — "the biggest
 -- functional gap in the product that is not already written down as an open
 -- question").
 --

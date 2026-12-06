@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Audit phase B — reports and payroll (docs/AUDIT-2026-09.md, findings 1 and 2).
+ * Audit phase B — reports and payroll (docs/internal/AUDIT-2026-09.md, findings 1 and 2).
  *
  * Every URL here answered 500 before: a date or an id went from the query string into
  * a `date` or `uuid` comparison, Postgres refused the cast, and the throw escaped the

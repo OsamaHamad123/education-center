@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * Fees and collection (docs/MESSAGING-AND-FEES-PLAN.md, P5).
+ * Fees and collection (docs/internal/MESSAGING-AND-FEES-PLAN.md, P5).
  *
  * The seed leaves a centre mid-month: last month settled, this month partly collected.
  * So these run against a ledger that already has money in it, and test the two things
@@ -160,7 +160,7 @@ test.describe("the accounting export", () => {
     for await (const chunk of await file.createReadStream()) chunks.push(String(chunk));
     const csv = chunks.join("");
 
-    // The BOM, or Excel opens Arabic as mojibake (docs/AUDIT-2026-09.md, finding 13).
+    // The BOM, or Excel opens Arabic as mojibake (docs/internal/AUDIT-2026-09.md, finding 13).
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     expect(csv).toContain(ar.fees.receiptNo);
     // Amounts go out in POUNDS with two decimals: a spreadsheet is where this is going

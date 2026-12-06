@@ -264,7 +264,7 @@ describe("the floor underneath it", () => {
 
 describe("the parent portal's SQL boundary", () => {
   /**
-   * docs/PARENT-PORTAL-PLAN.md, P1–P3. The portal has no role and no tenant context, so
+   * docs/internal/PARENT-PORTAL-PLAN.md, P1–P3. The portal has no role and no tenant context, so
    * the only thing standing between one parent and another family's child is the WHERE
    * clause inside these functions. That makes them worth testing directly, as the app
    * role, rather than only through the screens.

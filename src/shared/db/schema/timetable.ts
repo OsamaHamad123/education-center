@@ -61,7 +61,7 @@ export const branchBreaks = pgTable(
   },
   (t) => [
     // Not in section 7.11, but two breaks after the same period would make
-    // compute-periods ambiguous. Added deliberately — see docs/PROGRESS.md.
+    // compute-periods ambiguous. Added deliberately — see docs/internal/PROGRESS.md.
     unique("branch_breaks_settings_after_period_unique").on(t.settingsId, t.afterPeriod),
     check("branch_breaks_after_period", sql`${t.afterPeriod} between 1 and 12`),
     check("branch_breaks_duration", sql`${t.durationMin} between 1 and 240`),

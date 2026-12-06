@@ -1,7 +1,7 @@
 import { formatDisplayDate, isIsoDate } from "./time";
 
 /**
- * Reading and writing a day as `dd/MM/yyyy` (docs/PRODUCT-REVIEW-2026-09.md, finding 1).
+ * Reading and writing a day as `dd/MM/yyyy` (docs/internal/PRODUCT-REVIEW-2026-09.md, finding 1).
  *
  * Pure, and separate from `DateField`, because the format is the part that has to be
  * right: a payroll range read the wrong way round pays the wrong month.

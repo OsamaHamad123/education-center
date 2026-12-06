@@ -8,7 +8,7 @@ import { parentFor, setMessagingStopped } from "../../infrastructure/portal.repo
 
 /**
  * The parent's own "stop messaging me" switch
- * (docs/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
+ * (docs/internal/MESSAGING-AND-FEES-PLAN.md, P4c step 2).
  *
  * This is the portal's actual role in P4: the opt-out belongs where the parent already
  * is, not in a reply to a number nobody is watching.

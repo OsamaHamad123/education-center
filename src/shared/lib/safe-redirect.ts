@@ -1,6 +1,6 @@
 /**
  * Where it is safe to send somebody after they sign in
- * (docs/AUDIT-2026-09.md, finding 5).
+ * (docs/internal/AUDIT-2026-09.md, finding 5).
  *
  * `proxy.ts` puts the page an anonymous visitor was heading for into `?next=`, and the
  * login form sends them there afterwards. The check used to be `next.startsWith("/")`,

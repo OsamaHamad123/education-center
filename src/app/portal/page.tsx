@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/sha
 import { Skeleton } from "@/shared/ui/skeleton";
 
 /**
- * The portal (docs/PARENT-PORTAL-PLAN.md, P2 and P3).
+ * The portal (docs/internal/PARENT-PORTAL-PLAN.md, P2 and P3).
  *
  * Dynamic, always: this reads a session cookie and a child's record, and neither may be
  * cached anywhere between the database and the parent's phone.

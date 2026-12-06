@@ -3,11 +3,11 @@
 All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Day-by-day detail lives in
-[`docs/PROGRESS.md`](docs/PROGRESS.md).
+[`docs/internal/PROGRESS.md`](docs/internal/PROGRESS.md).
 
 ## [1.0.0] — 2026-09-29
 
-The first complete release: every phase of `docs/PROJECT_PLAN.md` is done.
+The first complete release: every phase of `docs/internal/PROJECT_PLAN.md` is done.
 
 ### Added
 

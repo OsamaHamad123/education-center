@@ -226,7 +226,7 @@ function GenerateButton({ period, classId }: { period: string; classId: string |
 }
 
 /**
- * Every receipt of the month, for whoever keeps the books (docs/ROADMAP.md, item 3).
+ * Every receipt of the month, for whoever keeps the books (docs/internal/ROADMAP.md, item 3).
  *
  * A blob rather than a route, like the payroll export: a list of who paid what is not
  * something to leave behind a URL that can be forwarded or logged.
@@ -247,7 +247,7 @@ function ExportButton({ period }: { period: string }) {
           }
           // `ensureBom`: a server action does not return the leading U+FEFF `toCsv`
           // wrote, and without it Excel opens the file as mojibake
-          // (docs/AUDIT-2026-09.md, finding 13).
+          // (docs/internal/AUDIT-2026-09.md, finding 13).
           const blob = new Blob([ensureBom(result.data)], { type: "text/csv;charset=utf-8" });
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");

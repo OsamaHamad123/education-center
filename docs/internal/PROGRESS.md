@@ -6,7 +6,7 @@ Phase 10 — Hardening, performance, deployment — status: **done**
 
 | Acceptance criterion (section 14)           | Result                                                                                               |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Security review, findings fixed             | ✅ 8 findings in [`docs/SECURITY-REVIEW.md`](SECURITY-REVIEW.md), all fixed                          |
+| Security review, findings fixed             | ✅ 8 findings in [`docs/SECURITY-REVIEW.md`](../SECURITY-REVIEW.md), all fixed                       |
 | A fresh server deploy from the README works | ⚠️ the stack builds and every step is written out, but it has NOT been run on a real VPS — see below |
 | Backup + restore tested                     | ✅ encrypted dump → decrypt → restore → identical counts (380 / 223 / 3,924)                         |
 | All tests green                             | ✅ 427 tests (298 unit + 129 integration) and 219 e2e, twice in a row                                |
@@ -44,7 +44,7 @@ no change, so it was reverted. Moving this number means shipping less JavaScript
 ## Completed
 
 - [x] Phase 10 — hardening, performance and deployment:
-  - [`docs/SECURITY-REVIEW.md`](SECURITY-REVIEW.md): a review of tenant isolation, auth,
+  - [`docs/SECURITY-REVIEW.md`](../SECURITY-REVIEW.md): a review of tenant isolation, auth,
     input validation, the lookup, logging and headers — 8 findings, each with what an
     attacker gets out of it, all fixed
   - **Per-account lockout** (`drizzle/0007`), the hole outstanding since Phase 2: 10
@@ -56,7 +56,7 @@ no change, so it was reverted. Moving this number means shipping less JavaScript
   - Arabic 404 and error pages; `/api/health` pings the database and 503s when it cannot
   - `Dockerfile`, `docker-compose.prod.yml`, Caddy, encrypted backups with a verified
     restore drill, `pnpm create-super-admin`, and a CI e2e job that finally has a database
-  - [`docs/RUNBOOK.md`](RUNBOOK.md) for whoever is on the phone at 3am
+  - [`docs/RUNBOOK.md`](../RUNBOOK.md) for whoever is on the phone at 3am
   - 8 new unit tests, 8 new integration tests, 10 new e2e specs
 - [x] Phase 9 — teacher portal and the public lookup:
   - `drizzle/0006`: `app_public_lookup`, the one audited hole through RLS for a request
@@ -150,8 +150,8 @@ no change, so it was reverted. Moving this number means shipping less JavaScript
     active-branch / read-only banners; teacher portal shell; logout
   - Login and logout auditing, with hashed IPs
   - 33 new unit tests (permission matrix, createAction pipeline) and 11 e2e specs
-- [x] Repository scaffold — folder skeleton (Section 6), CLAUDE.md, docs/PROJECT_PLAN.md,
-      docs/PROGRESS.md, ADR 0001, .gitignore, .env.example, README.md, GitHub repository created.
+- [x] Repository scaffold — folder skeleton (Section 6), CLAUDE.md, docs/internal/PROJECT_PLAN.md,
+      docs/internal/PROGRESS.md, ADR 0001, .gitignore, .env.example, README.md, GitHub repository created.
 - [x] Phase 0 — project setup & clean code tooling:
   - Next.js 16.3.5 (App Router, `src/`, alias `@/*`) + React 19.2.8, pnpm 12.4.2
   - Strict `tsconfig.json`: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`,
@@ -323,7 +323,7 @@ no change, so it was reverted. Moving this number means shipping less JavaScript
 ## Audit — September 2026
 
 A second review, screen by screen, asking what each page does with input it did not
-expect. Eleven findings, one High, in `docs/AUDIT-2026-09.md`, grouped into five phases
+expect. Eleven findings, one High, in `docs/internal/AUDIT-2026-09.md`, grouped into five phases
 by area. Branch isolation, RLS and the teacher redirects were pushed at and held; what
 did not hold is query-string validation on the report, payroll and attendance screens,
 and the split between changing a password and clearing the flag that forced it.
@@ -427,11 +427,11 @@ Findings 8, 9 and 10, and a fourteenth found while reading the print routes.
   logging the error object whole.
 - **`likeTerm` escapes the search.** `%` used to return the whole register.
 
-Every finding in `docs/AUDIT-2026-09.md` is closed.
+Every finding in `docs/internal/AUDIT-2026-09.md` is closed.
 
 ## UX and state management audit — September 2026
 
-Ten findings in `docs/UX-AUDIT-2026-09.md`, four phases.
+Ten findings in `docs/internal/UX-AUDIT-2026-09.md`, four phases.
 
 ### Phase A — done (2026-09-16)
 
@@ -489,7 +489,7 @@ a list SHOWS replaces, and a link that moves you through it pushes.
   message to. The rule the code already follows, now written down: a failure that belongs
   to a field appears at the field; a failure from a control with no field is a toast.
 
-Every finding in `docs/UX-AUDIT-2026-09.md` is closed.
+Every finding in `docs/internal/UX-AUDIT-2026-09.md` is closed.
 
 **The loose end is gone too (2026-09-16):** `react-hook-form`, `@hookform/resolvers` and
 `src/shared/ui/form.tsx` were removed. They had been in `package.json` and in the stack
@@ -500,7 +500,7 @@ Build, 457 unit and integration tests and 289 e2e all pass without them.
 
 ## Product review — the first five (2026-09-16)
 
-`docs/PRODUCT-REVIEW-2026-09.md` ranks ten suggestions from walking every screen. The
+`docs/internal/PRODUCT-REVIEW-2026-09.md` ranks ten suggestions from walking every screen. The
 five that change a working day most are done.
 
 - **`DateField`** replaced all fourteen `<input type="date">`. The native control renders
@@ -552,7 +552,7 @@ and whole-row links on the students table.
 
 ## Parent portal — P1, P2, P3 (2026-09-16)
 
-`docs/PARENT-PORTAL-PLAN.md` phases 1–3, built. `drizzle/0009_parent_portal.sql`,
+`docs/internal/PARENT-PORTAL-PLAN.md` phases 1–3, built. `drizzle/0009_parent_portal.sql`,
 `src/modules/portal/`, `/portal` and `/portal/print`.
 
 **The identity is not the OTP the plan describes.** An OTP needs a messaging provider
@@ -594,7 +594,7 @@ than glossed over.
 
 ## Parent portal — P6, hardening (2026-09-16)
 
-`docs/PORTAL-REVIEW-2026-09.md`, seven findings, all fixed. `drizzle/0010`,
+`docs/internal/PORTAL-REVIEW-2026-09.md`, seven findings, all fixed. `drizzle/0010`,
 `portal-session.ts`, `portal.repository.ts`, `seed.ts`, and
 `tests/integration/tenant-isolation/portal-sessions.test.ts`.
 
@@ -667,7 +667,7 @@ deploy fixes the ones already handed out.
 
 ## Parent messaging — P4a and P4b (2026-09-16)
 
-`docs/MESSAGING-AND-FEES-PLAN.md`, the two phases that turned out not to be blocked.
+`docs/internal/MESSAGING-AND-FEES-PLAN.md`, the two phases that turned out not to be blocked.
 `drizzle/0012`, `src/shared/lib/message-template.ts`, `/attendance/contact`.
 
 **Templates (P4a).** Three, in centre settings, with a **live preview** beside each —
@@ -705,7 +705,7 @@ an href is not a link, so the locator silently moved to the next family's button
 
 The product's money phase. `drizzle/0013`–`0015`, `src/modules/fees/`, `/fees`,
 `/fees/plans`, `/fees/[studentId]`, `/print/receipt/[id]`, and a balance card in the
-portal. Plan: `docs/MESSAGING-AND-FEES-PLAN.md`.
+portal. Plan: `docs/internal/MESSAGING-AND-FEES-PLAN.md`.
 
 **The six questions were answered by the defaults, on instruction.** Fee per class per
 month; monthly periods; absence does NOT reduce the fee; discounts are an amount with a
@@ -753,7 +753,7 @@ review found, and it is the obvious next piece of work.
 
 ## Payroll runs — paying the teachers (2026-09-17)
 
-`docs/PRODUCT-REVIEW-2026-09.md` finding 2, which called this "the biggest functional
+`docs/internal/PRODUCT-REVIEW-2026-09.md` finding 2, which called this "the biggest functional
 gap in the product that is not already written down as an open question". `drizzle/0016`,
 `/payroll/runs`, and مدفوع on the teacher's own screen.
 
@@ -1121,7 +1121,7 @@ attendance, the timetable, the fee ledger, contact details and a printable card.
 could not show was grades — because **grades did not exist anywhere in this product**: no
 table, no screen, no column.
 
-`docs/PARENT-PORTAL-PLAN.md` section 5 said so a year ago, and said what to do about it:
+`docs/internal/PARENT-PORTAL-PLAN.md` section 5 said so a year ago, and said what to do about it:
 
 > **Grades and exams.** Not in the product, and a portal is not where to add them.
 
@@ -1193,7 +1193,7 @@ as a teacher the seed actually gives papers to.
 
 ## Next steps
 
-**See `docs/ROADMAP.md`** — written 2026-09-17, after payroll runs closed the last item
+**See `docs/internal/ROADMAP.md`** — written 2026-09-17, after payroll runs closed the last item
 the product review had raised. Its recommendation in one line: **stop building and
 deploy**, because nothing here has ever run outside one laptop and the product now holds
 money. The list below is the handover half of that roadmap, unchanged:

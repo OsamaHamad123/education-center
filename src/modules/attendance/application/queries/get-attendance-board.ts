@@ -94,7 +94,7 @@ export async function getAttendanceBoard(input: {
   if (!branchId) return err("BRANCH_REQUIRED", ar.errors.BRANCH_REQUIRED);
 
   // The board is a read-only overview, so an unusable date behaves like an absent one
-  // and it opens on today (docs/AUDIT-2026-09.md, finding 1). `?date=not-a-date` used
+  // and it opens on today (docs/internal/AUDIT-2026-09.md, finding 1). `?date=not-a-date` used
   // to reach `isoDayOfWeek`, which throws before a query is even built.
   //
   // `/attendance/mark` deliberately does NOT do this: see the note there.

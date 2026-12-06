@@ -204,7 +204,7 @@ trusting its own query string — signed out, that URL is a 404, and there is a 
 > **Stop here unless Q1 says otherwise.** P1–P3 is the whole portal for a centre that
 > tracks attendance. What follows needs decisions that have not been made.
 
-### Phase P4 — being told, not asking — **planned in detail: `docs/MESSAGING-AND-FEES-PLAN.md`**
+### Phase P4 — being told, not asking — **planned in detail: `docs/internal/MESSAGING-AND-FEES-PLAN.md`**
 
 **Goal:** the parent hears about an absence on the day, not at the end of the month.
 
@@ -223,7 +223,7 @@ on §16 q8, and its hardest question is not technical: who reads the replies.
 **Done when:** a day with three absences produces one message, an opted-out parent
 produces none, and a failed send is visible to the office rather than silent.
 
-### Phase P5 — money — **planned in detail: `docs/MESSAGING-AND-FEES-PLAN.md`**
+### Phase P5 — money — **planned in detail: `docs/internal/MESSAGING-AND-FEES-PLAN.md`**
 
 **Goal:** "what do I owe" — and it cannot be built until the admin product can answer it.
 
@@ -247,7 +247,7 @@ different risk, and a different conversation.
 **Goal:** treat the portal as what it is: the first authenticated surface in this product
 that is not staff.
 
-The review is `docs/PORTAL-REVIEW-2026-09.md`: seven findings, all fixed, plus the two
+The review is `docs/internal/PORTAL-REVIEW-2026-09.md`: seven findings, all fixed, plus the two
 things that were judged and deliberately left alone. Against the bullets below:
 
 - ~~Its own rate limits, separate from the lookup's, on a separate key.~~ **Refused, and
@@ -337,7 +337,7 @@ still useful is not a portal.**
   (`drizzle/0021` — assessments, marks, a teacher's own sheet, publishing), and the
   portal then got one capped, redacted window onto them (`drizzle/0022`). A parent sees
   their own child's published marks and nothing else: no class average, no rank, no
-  unpublished paper. See `docs/PROGRESS.md`, 2026-09-24.
+  unpublished paper. See `docs/internal/PROGRESS.md`, 2026-09-24.
 - **Chat between parent and teacher.** A moderation problem wearing a feature's clothes.
 - **A mobile app.** The portal is three screens; a phone browser is the right client.
 - **Parent-initiated anything** — corrections, absence excuses, enrolment. Every one of

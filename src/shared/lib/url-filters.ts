@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isIsoDate } from "./time";
 
 /**
- * Parsing the query string (docs/AUDIT-2026-09.md, findings 1 and 2).
+ * Parsing the query string (docs/internal/AUDIT-2026-09.md, findings 1 and 2).
  *
  * A URL is not a submitted form. Nobody filled it in — it was shared in a WhatsApp
  * group, bookmarked a term ago, hand-edited, or written by a date picker that got it

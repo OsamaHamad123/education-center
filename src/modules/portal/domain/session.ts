@@ -1,5 +1,5 @@
 /**
- * Portal session rules (docs/PARENT-PORTAL-PLAN.md, P1). Pure: no database, no
+ * Portal session rules (docs/internal/PARENT-PORTAL-PLAN.md, P1). Pure: no database, no
  * framework, so the arithmetic that decides whether somebody is still signed in is
  * tested once and cannot drift.
  */

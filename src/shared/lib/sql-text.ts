@@ -1,5 +1,5 @@
 /**
- * Escaping a search term for `LIKE` / `ILIKE` (docs/AUDIT-2026-09.md, finding 10).
+ * Escaping a search term for `LIKE` / `ILIKE` (docs/internal/AUDIT-2026-09.md, finding 10).
  *
  * Not an injection fix — the term is a bound parameter either way, and `%' or 1=1 --`
  * returns nothing. It is a correctness one: `%` and `_` are pattern syntax, so typing

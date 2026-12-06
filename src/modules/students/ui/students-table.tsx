@@ -46,7 +46,7 @@ export function StudentsTable({
 
   /*
    * The branch column carried the same value on every row for a branch admin, who has
-   * exactly one branch (docs/PRODUCT-REVIEW-2026-09.md). It exists for the transferred-out
+   * exactly one branch (docs/internal/PRODUCT-REVIEW-2026-09.md). It exists for the transferred-out
    * case, so it appears only when there is something to tell apart: a super admin looking
    * across branches, or a list that actually contains someone else's student.
    */
@@ -127,7 +127,7 @@ export function StudentsTable({
         <p className="text-muted-foreground text-sm">
           {/*
             The total moved to the page title, where it is asked — it used to be here,
-            below twenty-five rows (docs/PRODUCT-REVIEW-2026-09.md). What is left is the
+            below twenty-five rows (docs/internal/PRODUCT-REVIEW-2026-09.md). What is left is the
             position, which is the thing this line is actually for.
           */}
           {page.page} / {lastPage}

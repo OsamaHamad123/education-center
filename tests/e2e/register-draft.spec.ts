@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * A register that survives a reload (docs/ROADMAP.md, item 1).
+ * A register that survives a reload (docs/internal/ROADMAP.md, item 1).
  *
  * The product's most-used screen, on the worst network it will ever meet. A failed save
  * already kept the screen intact; a RELOAD did not, and thirty taps went with it.

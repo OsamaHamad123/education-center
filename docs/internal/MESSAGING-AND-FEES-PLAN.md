@@ -2,7 +2,7 @@
 
 Written 2026-09-16, after P1–P3, P6 and P7 shipped and left these two standing.
 
-`docs/PARENT-PORTAL-PLAN.md` describes both in a paragraph each and calls them blocked.
+`docs/internal/PARENT-PORTAL-PLAN.md` describes both in a paragraph each and calls them blocked.
 They are, but not equally, and not for the same kind of reason — which is the first thing
 worth saying:
 

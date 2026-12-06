@@ -1,7 +1,7 @@
 import { expect, test, type Download, type Page } from "@playwright/test";
 
 /**
- * Audit phase D — files (docs/AUDIT-2026-09.md, findings 6 and 7).
+ * Audit phase D — files (docs/internal/AUDIT-2026-09.md, findings 6 and 7).
  *
  * The export is checked against the REAL register rather than a fixture, because the
  * question the fix had to answer was not "does the escape work" — the unit tests settle

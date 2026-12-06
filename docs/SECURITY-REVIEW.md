@@ -199,7 +199,7 @@ on a page that is one form.
 `display: "optional"` on the Cairo font was tried as a fix and **measured as no
 change** (4.0s → 4.1s), so it was reverted rather than left in for a benefit that did
 not exist. The number is recorded here rather than explained away; see
-docs/PROGRESS.md for what would actually move it.
+docs/internal/PROGRESS.md for what would actually move it.
 
 ## Still open, deliberately
 

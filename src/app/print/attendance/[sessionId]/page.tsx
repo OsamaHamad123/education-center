@@ -20,7 +20,7 @@ export default async function PrintAttendancePage({ params }: { params: Promise<
   // By id, not by scanning the log. That scan asked for a century of sessions and got
   // the 300 most recent, so the sheet stopped printing once the branch was a few days
   // past them — and said 404, which is also what a session in another branch says
-  // (docs/AUDIT-2026-09.md, finding 14).
+  // (docs/internal/AUDIT-2026-09.md, finding 14).
   //
   // Scoping is unchanged: the query runs under RLS, so a session in another branch is
   // still simply not there.

@@ -154,5 +154,5 @@ test.describe("enumeration", () => {
  *     two separate windows).
  *
  * The wiring between them was verified by hand against a server started WITHOUT the
- * flag — see docs/PROGRESS.md.
+ * flag — see docs/internal/PROGRESS.md.
  */

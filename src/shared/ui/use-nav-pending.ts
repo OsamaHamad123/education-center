@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 /**
  * Navigating with something on screen to say it is happening
- * (docs/UX-AUDIT-2026-09.md, finding 3).
+ * (docs/internal/UX-AUDIT-2026-09.md, finding 3).
  *
  * Seven components navigate on every change of a date, a class, a status or a page, and
  * none of them showed anything while the server rebuilt the screen. The old data stayed
@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
  * `startTransition` around the navigation gives `isPending`, which the controls use to
  * disable themselves, and keeps the CURRENT screen visible while the next one is built.
  *
- * `replace`, not `push` (docs/UX-AUDIT-2026-09.md, finding 7). A filter is a refinement
+ * `replace`, not `push` (docs/internal/UX-AUDIT-2026-09.md, finding 7). A filter is a refinement
  * of the screen you are on, not a place you went to. Pushing meant that stepping back
  * through a week on the attendance board left seven entries in the history, so the back
  * button stopped meaning "leave this screen" and started meaning "undo one date".

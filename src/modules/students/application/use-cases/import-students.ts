@@ -166,7 +166,7 @@ async function parseUpload(formData: FormData) {
   }
   if (file.size > MAX_CSV_BYTES) {
     // Was `ar.settings.logoTooLarge`, so somebody importing a register was told their
-    // LOGO was too big (docs/AUDIT-2026-09.md, finding 11).
+    // LOGO was too big (docs/internal/AUDIT-2026-09.md, finding 11).
     return err("VALIDATION_ERROR", ar.students.importTooLarge);
   }
 

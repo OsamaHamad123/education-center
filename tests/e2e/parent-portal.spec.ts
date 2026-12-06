@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * The parent portal (docs/PARENT-PORTAL-PLAN.md, P1–P3).
+ * The parent portal (docs/internal/PARENT-PORTAL-PLAN.md, P1–P3).
  *
  * The portal is the second thing in this product reachable without a staff session, and
  * the first that hands out an unmasked name. So the tests that matter are not the happy

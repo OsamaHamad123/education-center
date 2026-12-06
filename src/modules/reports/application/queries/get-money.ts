@@ -6,7 +6,7 @@ import { todayInCairo } from "@/shared/lib/time";
 import { moneyByBranch, type BranchMoneyRow } from "../../infrastructure/reports.repository";
 
 /**
- * The owner's own question (docs/ROADMAP.md, item 2).
+ * The owner's own question (docs/internal/ROADMAP.md, item 2).
  *
  * `/fees` and `/payroll/runs` both refuse "كافة الفروع", and correctly: a till belongs
  * to one desk, and money is collected and paid out in one branch at a time. But the

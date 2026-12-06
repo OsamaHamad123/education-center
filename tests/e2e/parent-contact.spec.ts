@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ar } from "@/shared/i18n/ar";
 
 /**
- * Contacting parents (docs/MESSAGING-AND-FEES-PLAN.md, P4a and P4b).
+ * Contacting parents (docs/internal/MESSAGING-AND-FEES-PLAN.md, P4a and P4b).
  *
  * Two claims are worth testing end to end, and neither is "a link exists":
  *

@@ -6,7 +6,7 @@ import { ar } from "@/shared/i18n/ar";
 
 /**
  * `useTransition`, plus the case every component was missing
- * (docs/UX-AUDIT-2026-09.md, finding 1).
+ * (docs/internal/UX-AUDIT-2026-09.md, finding 1).
  *
  * Twenty of the twenty-two mutating components handled a refused `Result` and not a
  * request that never arrived. React re-throws a rejected promise from inside a

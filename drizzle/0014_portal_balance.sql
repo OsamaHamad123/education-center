@@ -1,5 +1,5 @@
 -- =============================================================================
--- What a parent owes, in the portal (docs/MESSAGING-AND-FEES-PLAN.md, P5d).
+-- What a parent owes, in the portal (docs/internal/MESSAGING-AND-FEES-PLAN.md, P5d).
 --
 -- The smallest part of P5 and the last: the office side is what the centre needed,
 -- and a parent who can see a balance the office cannot explain is worse than a

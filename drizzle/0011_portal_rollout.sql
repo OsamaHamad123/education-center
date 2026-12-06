@@ -1,5 +1,5 @@
 -- =============================================================================
--- The portal's rollout switches (docs/PARENT-PORTAL-PLAN.md, phase P7).
+-- The portal's rollout switches (docs/internal/PARENT-PORTAL-PLAN.md, phase P7).
 --
 -- P7 is "five hundred families arriving at once, deliberately": staff first, then
 -- one branch for a month, then the rest. That plan is not executable with the

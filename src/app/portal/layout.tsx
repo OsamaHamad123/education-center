@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * The parent portal's shell (docs/PARENT-PORTAL-PLAN.md, P2).
+ * The parent portal's shell (docs/internal/PARENT-PORTAL-PLAN.md, P2).
  *
  * No admin chrome, no sidebar, no branch banner — a parent is not a member of staff and
  * the screen should not look like one. Narrow by default, because every one of these

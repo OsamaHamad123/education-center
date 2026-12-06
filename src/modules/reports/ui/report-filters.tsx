@@ -40,6 +40,23 @@ export function ReportFilters({
   }
 
   /**
+   * Moving one end of the range past the other would ask for a backwards range, which
+   * the server refuses with a 404. Typing an earlier `to` first is the natural order for
+   * "show me last month", so the other end follows instead: `from` snaps to the first of
+   * the new `to`'s month, and a `from` after `to` drags `to` along to the same day.
+   */
+  function setDate(key: "from" | "to", isoDate: string | undefined) {
+    const next = new URLSearchParams(params.toString());
+    if (!isoDate) next.delete(key);
+    else {
+      next.set(key, isoDate);
+      if (key === "to" && isoDate < range.from) next.set("from", `${isoDate.slice(0, 7)}-01`);
+      if (key === "from" && isoDate > range.to) next.set("to", isoDate);
+    }
+    navigate(`?${next.toString()}`);
+  }
+
+  /**
    * A term is a PRESET, not a filter: picking one writes `from` and `to` and then has
    * nothing more to do with the report. That is the whole design of §16 q7 — nothing
    * that already computes anything had to learn a new concept, and a shared URL still
@@ -59,7 +76,7 @@ export function ReportFilters({
 
   /*
    * Disabled as a group while the next screen is being fetched
-   * (docs/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
+   * (docs/internal/UX-AUDIT-2026-09.md, finding 3). A fieldset rather than a styling trick:
    * `disabled` here reaches every control inside it, for the keyboard as well as the
    * mouse.
    */
@@ -94,12 +111,12 @@ export function ReportFilters({
 
       <div className="space-y-1.5">
         <Label htmlFor="report-from">{ar.payroll.from}</Label>
-        <DateField id="report-from" value={range.from} onChange={(isoDate) => setParam("from", isoDate)} />
+        <DateField id="report-from" value={range.from} onChange={(isoDate) => setDate("from", isoDate)} />
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="report-to">{ar.payroll.to}</Label>
-        <DateField id="report-to" value={range.to} onChange={(isoDate) => setParam("to", isoDate)} />
+        <DateField id="report-to" value={range.to} onChange={(isoDate) => setDate("to", isoDate)} />
       </div>
 
       {classes ? (

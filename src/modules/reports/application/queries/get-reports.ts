@@ -54,13 +54,18 @@ function defaultRange(): DateRange {
  * The range these screens will actually report on.
  *
  * The input is a query string, so it is parsed rather than trusted: an unusable date
- * becomes an absent one and the default fills in (docs/AUDIT-2026-09.md, finding 1).
+ * becomes an absent one and the default fills in (docs/internal/AUDIT-2026-09.md, finding 1).
  * It used to be passed straight to a `date` comparison, and `?from=abc` was a 500.
  */
 function resolveRange(input: { from?: string | undefined; to?: string | undefined }): DateRange {
   const fallback = defaultRange();
   const parsed = readDateRange(input);
-  return { from: parsed.from ?? fallback.from, to: parsed.to ?? fallback.to };
+  const to = parsed.to ?? fallback.to;
+  // `?to=` on its own is a real request. When that day is before this month, "the first
+  // of this month" would put `from` after `to` and the screen would 404, so the missing
+  // half becomes the first of `to`'s own month instead.
+  const from = parsed.from ?? (to < fallback.from ? `${to.slice(0, 7)}-01` : fallback.from);
+  return { from, to };
 }
 
 /** Same reasoning for the class filter: a malformed id is no filter, not a crash. */

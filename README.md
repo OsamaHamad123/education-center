@@ -17,6 +17,8 @@ Multi-Branch Education Center Management System — نظام ويب عربي (RT
 
 **Multi-branch tutoring-centre system on Next.js 16 + PostgreSQL: Arabic RTL, mobile-first, with branch data isolated by Row Level Security.**
 
+<img src="docs/screenshots/overview.png" alt="Education center overview: dashboard and mobile attendance, 76 RLS policies, Playwright e2e" width="720">
+
 ### Features
 - Branches, classes and students with the full enrolment lifecycle
 - Teachers, weekly timetables computed from the school bell, and daily attendance (mobile-first)

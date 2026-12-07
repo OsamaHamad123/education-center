@@ -5,6 +5,7 @@ import { err, ok, type Result } from "@/shared/lib/result";
 import { todayInCairo } from "@/shared/lib/time";
 import { readDateRange, uuidParam } from "@/shared/lib/url-filters";
 import type { BranchEarnings, Earnings } from "../../domain/calculate-earnings";
+import { resolvePayrollRange } from "../../domain/payroll-range";
 import {
   aggregateEarnings,
   listPaidSessions,
@@ -61,10 +62,7 @@ export async function getPayrollReport(input: {
   // Parsed, not trusted: this comes from a query string, and an unusable value is
   // treated as an absent one (docs/internal/AUDIT-2026-09.md, findings 1 and 2). `?from=abc`
   // and `?teacherId=not-a-uuid` both used to reach Postgres and surface as a 500.
-  const requested = readDateRange(input);
-  const today = todayInCairo();
-  const from = requested.from ?? startOfMonth(today);
-  const to = requested.to ?? today;
+  const { from, to } = resolvePayrollRange(readDateRange(input), todayInCairo());
   if (from > to) return err("VALIDATION_ERROR", ar.payroll.rangeBackwards);
 
   const teacherId = uuidParam.parse(input.teacherId);
@@ -120,10 +118,7 @@ export async function getPayrollSessions(input: {
 
   // The teacher id is a path segment the page has already validated; the range is a
   // query string, so it gets the same treatment as everywhere else.
-  const requested = readDateRange(input);
-  const today = todayInCairo();
-  const from = requested.from ?? startOfMonth(today);
-  const to = requested.to ?? today;
+  const { from, to } = resolvePayrollRange(readDateRange(input), todayInCairo());
 
   return withTenant(auth.data, async (tx) => {
     const sessions = await listPaidSessions(
@@ -185,9 +180,4 @@ function emptyBranch(branchId: string): BranchEarnings {
     sessions: 0,
     amountPiasters: 0,
   };
-}
-
-/** The first of the month a date falls in — the default payroll period. */
-export function startOfMonth(date: string): string {
-  return `${date.slice(0, 7)}-01`;
 }

@@ -11,10 +11,10 @@ export {
   type Earnings,
   type PayrollSession,
 } from "./domain/calculate-earnings";
+export { resolvePayrollRange, startOfMonth } from "./domain/payroll-range";
 export {
   getPayrollReport,
   getPayrollSessions,
-  startOfMonth,
   type PayrollDrillDown,
   type PayrollReport,
   type TeacherEarnings,

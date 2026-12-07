@@ -6,7 +6,7 @@ import {
   getPayrollSessions,
   PayrollReportView,
   PayrollSessionsView,
-  startOfMonth,
+  resolvePayrollRange,
   TeacherPayouts,
 } from "@/modules/payroll";
 import { getSessionUser } from "@/shared/auth/session";
@@ -33,8 +33,9 @@ export default async function TeacherEarningsPage({
 
   const params = await searchParams;
   const today = todayInCairo();
-  const from = params.from ?? startOfMonth(today);
-  const to = params.to ?? today;
+  // The same resolution the queries apply, so a lone `?to=` in an earlier month is that
+  // month, not a backwards range and a 404.
+  const { from, to } = resolvePayrollRange(params, today);
 
   const [report, sessions, payouts] = await Promise.all([
     // Belt and braces over the policy: a teacher asks only about themselves.

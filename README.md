@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/OsamaHamad123/education-center/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OsamaHamad123/education-center/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/OsamaHamad123/education-center/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/OsamaHamad123/education-center/actions/workflows/codeql.yml)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 
 **Multi-branch tutoring-centre system on Next.js 16 + PostgreSQL: Arabic RTL, mobile-first, with branch data isolated by Row Level Security.**
 
